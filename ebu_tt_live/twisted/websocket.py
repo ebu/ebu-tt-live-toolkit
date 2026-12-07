@@ -39,9 +39,9 @@ class UserInputServerProtocol(WebSocketServerProtocol):
         try:
             self.factory.write(payload)
         except Exception as e:  # noqa: BLE001
-            self.sendMessage("ERROR: " + str(e))
+            self.sendMessage(("ERROR: " + str(e)).encode("utf-8"))
             return
-        self.sendMessage('SUCCESS')
+        self.sendMessage(b'SUCCESS')
 
     def connectionLost(self, reason: Failure = connectionDone) -> None:
         WebSocketServerProtocol.connectionLost(self, reason)

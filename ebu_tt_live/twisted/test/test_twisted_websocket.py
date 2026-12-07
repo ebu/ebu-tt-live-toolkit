@@ -1,14 +1,14 @@
 from this import s
 import logging
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import twisted.internet.base
+from autobahn.twisted.websocket import WebSocketServerProtocol
 from twisted.internet import task
 from twisted.test import proto_helpers
 from twisted.trial.unittest import TestCase
 
 from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
-from ebu_tt_live.node.interface import IConsumerNode, IProducerNode
 from ebu_tt_live.twisted.websocket import (
     BroadcastClientFactory,
     BroadcastClientProtocol,
@@ -16,6 +16,7 @@ from ebu_tt_live.twisted.websocket import (
     BroadcastServerProtocol,
     TwistedWSConsumer,
     TwistedWSPushProducer,
+    UserInputServerProtocol,
 )
 
 twisted.internet.base.DelayedCall.debug = True
@@ -501,5 +502,82 @@ class TestWSConsumerCarriage(TestCase):
         pass
 
 
-class TestWSProtocolCarriageIntegration(TestCase):
-    pass
+class TestWSProtocolCarriageIntegration(_NewWSCommon, TestCase):
+    """
+    Drive a real TwistedWSPushProducer through real autobahn server/client
+    protocols (no mocked sendMessage). autobahn requires the payload to be
+    bytes, so these tests fail if the producer passes a str straight through.
+    """
+
+    def setUp(self):
+        self.sequence_identifier = 'TestSeq01'
+        self.prod = TwistedWSPushProducer(custom_producer=MagicMock())
+        self.cons = MagicMock()
+
+    def _send_through_websocket(self, data):
+        self._create_server(url='ws://localhost:9005', producer=self.prod)
+        self._create_client(
+            url=f'ws://localhost:9005/{self.sequence_identifier}/subscribe',
+            consumer=self.cons
+        )
+        self.cproto.consumer = self.cons
+        self._connect()
+
+        self.prod.emit_data(
+            sequence_identifier=self.sequence_identifier,
+            data=data
+        )
+        # Deliver the frame from server to client
+        self.cproto.dataReceived(self.str.value())
+        self.str.clear()
+
+        self._disconnect()
+
+    def test_str_document_is_not_delivered(self):
+        # Producer nodes emit documents as str
+        doc = '<tt:tt>dummy document</tt:tt>'
+        with self.assertRaises(AssertionError):
+            self._send_through_websocket(doc)
+        self.cons.write.assert_not_called()
+
+    def test_non_ascii_str_document_is_delivered(self):
+        doc = b'<tt:tt>caf\u00e9 \u2013 \u00fcber</tt:tt>'
+        self._send_through_websocket(doc)
+        self.cons.write.assert_called_once_with(
+            doc,
+            sequence_identifier=self.sequence_identifier
+        )
+
+    def test_bytes_document_is_delivered(self):
+        # DistributingNode forwards the raw_xml it received over WebSocket,
+        # which is already bytes; it must not be encoded a second time.
+        doc = b'<tt:tt>already bytes</tt:tt>'
+        self._send_through_websocket(doc)
+        self.cons.write.assert_called_once_with(
+            doc,
+            sequence_identifier=self.sequence_identifier
+        )
+
+
+class TestUserInputServerProtocolReplies(TestCase):
+    """
+    UserInputServerProtocol replies SUCCESS/ERROR to the client. Under
+    Python 3 these must be bytes, otherwise autobahn rejects them.
+    """
+
+    def _reply_payload(self, write_side_effect=None):
+        protocol = UserInputServerProtocol()
+        protocol.factory = MagicMock()
+        protocol.factory.write.side_effect = write_side_effect
+        with patch.object(WebSocketServerProtocol, 'sendMessage') as send:
+            protocol.onMessage(b'<tt:tt/>', isBinary=True)
+        send.assert_called_once()
+        return send.call_args.kwargs['payload']
+
+    def test_success_reply_is_bytes(self):
+        self.assertEqual(self._reply_payload(), b'SUCCESS')
+
+    def test_error_reply_is_bytes(self):
+        payload = self._reply_payload(write_side_effect=ValueError('bad doc'))
+        self.assertIsInstance(payload, bytes)
+        self.assertEqual(payload, b'ERROR: bad doc')
