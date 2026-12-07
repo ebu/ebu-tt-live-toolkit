@@ -78,10 +78,15 @@ class RetimingDelayNode(AbstractCombinedNode):
 class BufferDelayNode(AbstractCombinedNode):
 
     _fixed_delay = None
-    _expects = str
-    _provides = str
+    _expects = bytes
+    _provides = bytes
 
-    def __init__(self, node_id, fixed_delay, consumer_carriage=None, producer_carriage=None):
+    def __init__(
+            self,
+            node_id,
+            fixed_delay,
+            consumer_carriage=None,
+            producer_carriage=None):
         super().__init__(
             node_id=node_id,
             producer_carriage=producer_carriage,

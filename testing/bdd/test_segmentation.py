@@ -73,7 +73,7 @@ def when_another_document_arrives(template_dict):
 @given(name='a processing node', target_fixture='given_processing_node')
 def given_processing_node(template_dict):
     producer_carriage = MagicMock(spec=IProducerCarriage)
-    producer_carriage.expects.return_value = str
+    producer_carriage.expects.return_value = bytes
     distributor = DistributingNode(
         node_id='test_distrib_processor',
         reference_clock=MagicMock(),

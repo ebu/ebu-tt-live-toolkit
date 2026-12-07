@@ -20,10 +20,15 @@ class XMLtoEBUTT3Adapter(IDocumentDataAdapter):
     """
     This converter converts the raw XML documents to the EBUTT3Document type.
     """
-    _expects = str
+    _expects = bytes
     _provides = EBUTT3Document
 
-    def convert_data(self, data, availability_time=None, sequence_identifier=None, **kwargs):
+    def convert_data(
+            self,
+            data,
+            availability_time=None,
+            sequence_identifier=None,
+            **kwargs):
         binding_inst = CreateFromDocument(xml_text=data)
         if isinstance(binding_inst, tt_type):
             doc = EBUTT3Document.create_from_raw_binding(
@@ -37,14 +42,16 @@ class XMLtoEBUTT3Adapter(IDocumentDataAdapter):
                 availability_time=availability_time
             )
 
-        if sequence_identifier is not None and sequence_identifier != doc.sequence_identifier:
+        if sequence_identifier is not None \
+           and sequence_identifier != doc.sequence_identifier:
             log.error(
-                f'Sequence identifier mismatch found: {sequence_identifier} != {doc.sequence_identifier}'
+                f'Sequence identifier mismatch found: {sequence_identifier}'
+                f'!= {doc.sequence_identifier}'
             )
             raise UnexpectedSequenceIdentifierError()
-        kwargs.update(dict(
-            raw_xml=data
-        ))
+        kwargs.update({
+            'raw_xml': data
+        })
         return doc, kwargs
 
 
@@ -52,7 +59,7 @@ class XMLtoEBUTTDAdapter(IDocumentDataAdapter):
     """
     This converter converts the raw XML documents to the EBUTTDDocument type.
     """
-    _expects = str
+    _expects = bytes
     _provides = EBUTTDDocument
 
     def convert_data(self, data, **kwargs):
@@ -64,7 +71,7 @@ class EBUTTDtoXMLAdapter(IDocumentDataAdapter):
     This converter serializes Document objects to XML
     """
     _expects = EBUTTDDocument
-    _provides = str
+    _provides = bytes
 
     def convert_data(self, data, **kwargs):
         return data.get_xml(), kwargs
@@ -76,7 +83,7 @@ class EBUTT3toXMLAdapter(IDocumentDataAdapter):
     """
 
     _expects = EBUTT3Document
-    _provides = str
+    _provides = bytes
 
     def convert_data(self, data, **kwargs):
         if isinstance(data, EBUTT3Document):
@@ -98,12 +105,11 @@ class EBUTT3toXMLAdapter(IDocumentDataAdapter):
 
 class EBUTT3toEBUTTDAdapter(IDocumentDataAdapter):
     """
-    This converter converts between the EBUTT3Document and the EBUTTDDocument types.
+    This converter converts between the EBUTT3Document and
+    the EBUTTDDocument types.
     """
     _expects = EBUTT3Document
     _provides = EBUTTDDocument
-
-    _converter = None
 
     def __init__(self, media_clock=None):
         if media_clock is None:
@@ -111,7 +117,8 @@ class EBUTT3toEBUTTDAdapter(IDocumentDataAdapter):
         self._converter = EBUTT3EBUTTDConverter(media_clock=media_clock)
 
     def convert_data(self, data, **kwargs):
-        return EBUTTDDocument.create_from_raw_binding(self._converter.convert_document(data)), kwargs
+        return EBUTTDDocument.create_from_raw_binding(
+            self._converter.convert_document(data)), kwargs
 
 
 def get_document_data_adapter(expects, provides):
@@ -121,4 +128,6 @@ def get_document_data_adapter(expects, provides):
     :param provides: Expected interface the data needs to be converted to.
     :return: An adapter instance ready to go.
     """
-    return IDocumentDataAdapter.get_registered_impl(expects=expects, provides=provides)()
+    return IDocumentDataAdapter.get_registered_impl(
+        expects=expects,
+        provides=provides)()

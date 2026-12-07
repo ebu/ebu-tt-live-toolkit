@@ -314,6 +314,7 @@ class Handover(ConsumerMixin, ProducerMixin, NodeBase):
 
         self.backend.register_component_start(self)
 
+
 class DeDuplicator(ConsumerMixin, ProducerMixin, NodeBase):
     required_config = Namespace()
     required_config.add_option('id', default='de-duplicator')

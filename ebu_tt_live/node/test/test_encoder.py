@@ -64,16 +64,20 @@ class TestEBUTTDEncoderSuccess(TestCase):
                 bindings.p_type(
                     bindings.span_type(
                         'Some example text...',
-                        begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=1)),
-                        end=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=2)),
+                        begin=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=1)),
+                        end=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=2)),
                         style=['style4'],
                         id='span1'
                     ),
                     bindings.br_type(),
                     bindings.span_type(
                         'And another line',
-                        begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=3)),
-                        end=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=4)),
+                        begin=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=3)),
+                        end=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=4)),
                         id='span2'
                     ),
                     id='ID005',
@@ -81,8 +85,10 @@ class TestEBUTTDEncoderSuccess(TestCase):
                 style=['style1'],
                 region='region1'
             ),
-            begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=.5)),
-            dur=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=5)),
+            begin=datatypes.LimitedClockTimingType(
+                timedelta(hours=11, minutes=32, seconds=.5)),
+            dur=datatypes.LimitedClockTimingType(
+                timedelta(hours=11, minutes=32, seconds=5)),
             style=['style2']
         )
 
@@ -118,7 +124,8 @@ class TestEBUTTDEncoderSuccess(TestCase):
         with self.assertRaises(UnexpectedSequenceIdentifierError) as context:
             self.encoder.process_document(document=second_sequence)
 
-        self.assertTrue('Rejecting new sequence identifier' in context.exception.message)
+        self.assertTrue(
+            'Rejecting new sequence identifier' in context.exception.message)
 
     def test_basic_operation(self):
         doc = self._create_test_document()

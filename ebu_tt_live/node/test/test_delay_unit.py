@@ -83,12 +83,13 @@ class TestRetimingDelayNode(TestCase):
 
         self.retiming_delay_node.process_document(document)
 
+
 class TestBufferDelayNode(TestCase):
 
     def setUp(self):
         self.delay = 2
         carriage = MagicMock(spec=IProducerCarriage)
-        carriage.expects.return_value = str
+        carriage.expects.return_value = bytes
 
         self.buffer_delay_node = BufferDelayNode(
             node_id='delay_node',

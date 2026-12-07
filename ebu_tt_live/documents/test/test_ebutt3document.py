@@ -9,7 +9,7 @@ from ebu_tt_live.documents import (
     EBUTT3ObjectBase,
     EBUTTAuthorsGroupControlRequest,
 )
-from ebu_tt_live.utils import compare_xml
+from testing.utils import compare_xml
 
 
 def _file_path(filename):
@@ -30,11 +30,11 @@ class TestEBUTT3Document(TestCase):
         document2 = EBUTT3Document("clock", 2, "testSeq", "en-GB", "local")
         self.assertTrue(document1 < document2)
         self.assertTrue(document2 > document1)
-        self.assertTrue(document1 == document1)
+        self.assertTrue(document1 == document1)  # noqa: PLR0124
         self.assertTrue(document1 <= document2)
         self.assertTrue(document2 >= document1)
-        self.assertTrue(document1 <= document1)
-        self.assertTrue(document1 >= document1)
+        self.assertTrue(document1 <= document1)  # noqa: PLR0124
+        self.assertTrue(document1 >= document1)  # noqa: PLR0124
         self.assertTrue(document1 != document2)
         self.assertTrue(document2 != document1)
 
@@ -67,15 +67,21 @@ class TestEBUTT3Document(TestCase):
         self.assertRaises(TypeError, lambda: document.availability_time(1))
 
     def test_is_equal_dom(self):
-        xml = ""
+        xml = b''
         file_path = _file_path('document.xml')
-        with open(file_path) as xml_file:
+        with open(file_path, 'rb') as xml_file:
             xml = xml_file.read()
         document1 = EBUTT3Document.create_from_xml(xml)
         document2 = EBUTT3Document.create_from_xml(xml)
-        self.assertTrue(compare_xml(document1.get_xml(), document2.get_xml()))
-        document2 = EBUTT3Document.create_from_xml(xml.replace('500', '3500'))
-        self.assertFalse(compare_xml(document2.get_xml(), document1.get_xml()))
+        self.assertTrue(
+            compare_xml(
+                document1.get_xml().decode('utf-8'),
+                document2.get_xml().decode('utf-8')))
+        document2 = EBUTT3Document.create_from_xml(xml.replace(b'500', b'3500'))
+        self.assertFalse(
+            compare_xml(
+                document2.get_xml().decode('utf-8'),
+                document1.get_xml().decode('utf-8')))
 
     def test_live_message_instantiate(self):
         xml = ""
@@ -95,16 +101,19 @@ class TestEBUTT3Document(TestCase):
             'This is a message for unittesting this messaging class.')
 
     def test_live_message_reserialize(self):
-        xml = ""
+        xml = b''
         file_path = _file_path('message.xml')
-        with open(file_path) as xml_file:
+        with open(file_path, mode='rb') as xml_file:
             xml = xml_file.read()
         instance = EBUTT3ObjectBase.create_from_xml(xml)
 
         re_xml = instance.get_xml()
 
-        self.assertIsInstance(re_xml, str)
-        self.assertTrue(compare_xml(xml, re_xml))
+        self.assertIsInstance(re_xml, bytes)
+        self.assertTrue(
+            compare_xml(
+                xml.decode('utf-8'),
+                re_xml.decode('utf-8')))
 
     def test_valid_authors_group_id(self):
         doc = EBUTT3Document(

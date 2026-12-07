@@ -11,9 +11,14 @@ class DistributingNode(AbstractCombinedNode):
 
     _reference_clock = None
     _expects = EBUTT3Document
-    _provides = str
+    _provides = bytes
 
-    def __init__(self, node_id, producer_carriage=None, consumer_carriage=None, **kwargs):
+    def __init__(
+            self,
+            node_id,
+            producer_carriage=None,
+            consumer_carriage=None,
+            **kwargs):
         super().__init__(
             node_id=node_id,
             consumer_carriage=consumer_carriage,
@@ -29,26 +34,28 @@ class DistributingNode(AbstractCombinedNode):
                 else:
                     data = document.get_xml()
 
-                kwargs.update(dict(
-                    sequence_identifier=document.sequence_identifier,
-                    sequence_number=document.sequence_number,
-                    time_base=document.time_base,
-                    availability_time=document.availability_time,
-                    clock_mode=document.clock_mode
-                ))
+                kwargs.update({
+                    'sequence_identifier': document.sequence_identifier,
+                    'sequence_number': document.sequence_number,
+                    'time_base': document.time_base,
+                    'availability_time': document.availability_time,
+                    'clock_mode': document.clock_mode
+                })
                 self.producer_carriage.emit_data(
                     data=data,
                     **kwargs
                 )
             else:
                 log.warning(
-                    f'Ignoring duplicate document: {document.sequence_identifier}__{document.sequence_number}'
+                    f'Ignoring duplicate document: '
+                    f'{document.sequence_identifier}__'
+                    f'{document.sequence_number}'
                 )
         else:
-            kwargs.update(dict(
-                sequence_identifier=document.sequence_identifier,
-                availability_time=document.availability_time
-            ))
+            kwargs.update({
+                'sequence_identifier': document.sequence_identifier,
+                'availability_time': document.availability_time
+            })
             self.producer_carriage.emit_data(
                 data=document.get_xml(),
                 **kwargs

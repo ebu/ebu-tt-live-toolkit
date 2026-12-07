@@ -10,7 +10,7 @@ class TestDistributingNode(TestCase):
 
     def setUp(self):
         carriage = MagicMock(spec=IProducerCarriage)
-        carriage.expects.return_value = str
+        carriage.expects.return_value = bytes
         self.distributing_node = DistributingNode(
             node_id='distributing_node',
             producer_carriage=carriage
@@ -30,10 +30,10 @@ class TestDistributingNode(TestCase):
         )
 
     def test_process_document_raw_xml(self):
-        # In this test there is a raw_xml kwarg passed in. If that parameter is set it is used instead of
-        # document.get_xml()
+        # In this test there is a raw_xml kwarg passed in. If that parameter
+        # is set it is used instead of document.get_xml()
         document = MagicMock(spec=EBUTT3Document)
-        raw_xml = MagicMock(spec=str)
+        raw_xml = MagicMock(spec=bytes)
         self.distributing_node.process_document(
             document=document,
             raw_xml=raw_xml)

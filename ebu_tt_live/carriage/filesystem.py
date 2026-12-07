@@ -69,16 +69,16 @@ class FilesystemProducerImpl(AbstractProducerCarriage):
     _circular_buf = None
     _counter = None
     _suppress_manifest = False
-    _expects = str
+    _expects = bytes
     _default_clocks = None
     _msg_counter = None
 
-    def __init__(self, 
-                 dirpath, 
-                 file_name_pattern = CFG_FILENAME_PATTERN, 
-                 message_file_name_pattern = CFG_MESSAGE_PATTERN, 
-                 circular_buf_size = 0, 
-                 suppress_manifest = False):
+    def __init__(self,
+                 dirpath,
+                 file_name_pattern=CFG_FILENAME_PATTERN,
+                 message_file_name_pattern=CFG_MESSAGE_PATTERN,
+                 circular_buf_size=0,
+                 suppress_manifest=False):
         self._dirpath = dirpath
         if not os.path.exists(self._dirpath):
             os.makedirs(self._dirpath)
@@ -214,7 +214,7 @@ class FilesystemConsumerImpl(AbstractConsumerCarriage):
     The document is then sent to the node.
     """
 
-    _provides = str
+    _provides = bytes
 
     def on_new_data(self, data, **kwargs):
         availability_time_str, xml_content = data

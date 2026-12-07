@@ -9,7 +9,7 @@ log = logging.getLogger(__name__)
 class WebsocketProducerCarriage(AbstractProducerCarriage):
 
     _backend_producer = None
-    _expects = str
+    _expects = bytes
 
     def register_backend_producer(self, producer):
         self._backend_producer = producer
@@ -25,7 +25,7 @@ class WebsocketProducerCarriage(AbstractProducerCarriage):
 
 class WebsocketConsumerCarriage(AbstractConsumerCarriage):
 
-    _provides = str
+    _provides = bytes
 
     def on_new_data(self, data, **kwargs):
         self.consumer_node.process_document(data, **kwargs)

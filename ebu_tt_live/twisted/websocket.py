@@ -136,7 +136,8 @@ class EBUWebsocketProtocolMixin:
     def _send_sequence_message(
             self,
             sequence_identifier,
-            payload, isBinary=False,
+            payload,
+            isBinary=False,
             fragmentSize=None,
             sync=False,
             doNotCompress=False
@@ -144,6 +145,7 @@ class EBUWebsocketProtocolMixin:
         assert isinstance(
             self,
             (WebSocketClientProtocol, WebSocketServerProtocol))
+        assert isinstance(payload, bytes)
         if sequence_identifier == self._sequence_identifier:
             self.sendMessage(
                 payload=payload,
@@ -613,7 +615,7 @@ class LegacyBroadcastServerFactory(WebSocketServerFactory):
         for c in self._clients:
             c.sendMessageOnChannel(
                 channel,
-                msg.encode("utf-8"),
+                msg,
                 isBinary=False,
                 doNotCompress=False,
                 sync=False)

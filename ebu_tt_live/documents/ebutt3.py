@@ -267,7 +267,7 @@ class EBUTTAuthorsGroupControlRequest(EBUTTLiveMessage):
         return self._create_binding().toDOM()
 
     def get_xml(self):
-        return self._create_binding().toxml()
+        return self._create_binding().toxml(encoding='utf-8')
 
     @classmethod
     def create_from_raw_binding(
@@ -620,7 +620,7 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTT3ObjectBase):
     def get_xml(self):
         if not self._ebutt3_content:
             raise ValueError(ERR_DOCUMENT_NO_TT_CONTENT)
-        return self._ebutt3_content.toxml()
+        return self._ebutt3_content.toxml(encoding='utf-8')
 
     def get_dom(self):
         if not self._ebutt3_content:
