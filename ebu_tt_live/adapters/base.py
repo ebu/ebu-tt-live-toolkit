@@ -1,6 +1,7 @@
 import logging
 import weakref
 from abc import abstractmethod
+from typing import ClassVar
 
 from ebu_tt_live.utils import (
     AbstractStaticMember,
@@ -20,7 +21,7 @@ class IDocumentDataAdapter(metaclass=AutoRegisteringABCMeta):
     carriage and the node
     """
 
-    __impl_registry = {}
+    __impl_registry: ClassVar = {}
     _expects = AbstractStaticMember(validate_types_only)
     _provides = AbstractStaticMember(validate_types_only)
 
