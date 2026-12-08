@@ -1,6 +1,5 @@
-from importlib.resources import read_text
+from importlib.resources import files
 
-current_module = __import__(__name__)
 
 
 def get_example_data(dataset_name):
@@ -10,6 +9,4 @@ def get_example_data(dataset_name):
     :return:
     """
 
-    source = read_text(current_module, dataset_name)
-
-    return source
+    return files(__name__).joinpath(dataset_name).read_text(encoding="utf-8")
