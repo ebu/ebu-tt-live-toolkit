@@ -23,12 +23,14 @@ document_logger = logging.getLogger('document_logger')
 
 class SimpleProducer(AbstractProducerNode):
 
-    _document_sequence = None
-    _input_blocks = None
-    _reference_clock = None
     _provides = EBUTT3Document
 
-    def __init__(self, node_id, producer_carriage, document_sequence, input_blocks):
+    def __init__(
+            self,
+            node_id,
+            producer_carriage,
+            document_sequence,
+            input_blocks):
         super().__init__(node_id=node_id, producer_carriage=producer_carriage)
         self._document_sequence = document_sequence
         self._input_blocks = input_blocks
@@ -70,11 +72,13 @@ class SimpleProducer(AbstractProducerNode):
 
     def process_document(self, document=None, **kwargs):
 
-        activation_time = self._reference_clock.get_time() + timedelta(seconds=1)
+        activation_time = \
+            self._reference_clock.get_time() \
+            + timedelta(seconds=1)
 
         if self._input_blocks:
             try:
-                lines = self._input_blocks.next()
+                lines = next(self._input_blocks)
             except StopIteration:
                 raise EndOfData(END_OF_DATA)
         else:
