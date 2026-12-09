@@ -1,14 +1,18 @@
-from ebu_tt_live.documents import EBUTT3Document, EBUTTDDocument, EBUTTAuthorsGroupControlRequest
-from ebu_tt_live.node.encoder import EBUTTDEncoder
-from ebu_tt_live.carriage.interface import IProducerCarriage
-from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
-from ebu_tt_live import bindings
-from ebu_tt_live.bindings import _ebuttm as metadata
-from ebu_tt_live.bindings import _ebuttdt as datatypes
 from datetime import timedelta
 from unittest import TestCase
-from pyxb import BIND
-from mock import MagicMock
+from unittest.mock import MagicMock
+
+from ebu_tt_live import bindings
+from ebu_tt_live.bindings import _ebuttdt as datatypes
+from ebu_tt_live.bindings import _ebuttm as metadata
+from ebu_tt_live.carriage.interface import IProducerCarriage
+from ebu_tt_live.documents import (
+    EBUTT3Document,
+    EBUTTAuthorsGroupControlRequest,
+    EBUTTDDocument,
+)
+from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
+from ebu_tt_live.node.encoder import EBUTTDEncoder
 
 
 class TestEBUTTDEncoderSuccess(TestCase):
@@ -60,16 +64,20 @@ class TestEBUTTDEncoderSuccess(TestCase):
                 bindings.p_type(
                     bindings.span_type(
                         'Some example text...',
-                        begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=1)),
-                        end=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=2)),
+                        begin=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=1)),
+                        end=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=2)),
                         style=['style4'],
                         id='span1'
                     ),
                     bindings.br_type(),
                     bindings.span_type(
                         'And another line',
-                        begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=3)),
-                        end=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=4)),
+                        begin=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=3)),
+                        end=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=4)),
                         id='span2'
                     ),
                     id='ID005',
@@ -77,8 +85,10 @@ class TestEBUTTDEncoderSuccess(TestCase):
                 style=['style1'],
                 region='region1'
             ),
-            begin=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=.5)),
-            dur=datatypes.LimitedClockTimingType(timedelta(hours=11, minutes=32, seconds=5)),
+            begin=datatypes.LimitedClockTimingType(
+                timedelta(hours=11, minutes=32, seconds=.5)),
+            dur=datatypes.LimitedClockTimingType(
+                timedelta(hours=11, minutes=32, seconds=5)),
             style=['style2']
         )
 
@@ -114,7 +124,8 @@ class TestEBUTTDEncoderSuccess(TestCase):
         with self.assertRaises(UnexpectedSequenceIdentifierError) as context:
             self.encoder.process_document(document=second_sequence)
 
-        self.assertTrue('Rejecting new sequence identifier' in context.exception.message)
+        self.assertTrue(
+            'Rejecting new sequence identifier' in context.exception.message)
 
     def test_basic_operation(self):
         doc = self._create_test_document()

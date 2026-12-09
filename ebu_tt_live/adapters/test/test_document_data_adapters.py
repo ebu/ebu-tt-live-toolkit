@@ -1,19 +1,19 @@
-import os
-import six
-import weakref
 import gc
+import os
+import weakref
 from unittest import TestCase
+
 from ebu_tt_live import documents
-from ebu_tt_live.adapters.base import IDocumentDataAdapter
 from ebu_tt_live.adapters import document_data
+from ebu_tt_live.adapters.base import IDocumentDataAdapter
 from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
 
 
-class DummyDataTypeA(object):
+class DummyDataTypeA:
     pass
 
 
-class DummyDataTypeB(object):
+class DummyDataTypeB:
     pass
 
 
@@ -38,21 +38,30 @@ class TestIDocumentDataAdapter(TestCase):
         wref = weakref.ref(impl_class)
 
         self.assertIsInstance(
-            document_data.get_document_data_adapter(DummyDataTypeA, DummyDataTypeB),
+            document_data.get_document_data_adapter(
+                DummyDataTypeA,
+                DummyDataTypeB),
             impl_class
         )
         gc.collect()
         # It should not be garbage collected
         self.assertIsInstance(
-            document_data.get_document_data_adapter(DummyDataTypeA, DummyDataTypeB),
+            document_data.get_document_data_adapter(
+                DummyDataTypeA,
+                DummyDataTypeB),
             impl_class
         )
 
         del impl_class
         gc.collect()
-        # When the class goes out of scope it is supposed to be removed from the mapping.
+        # When the class goes out of scope it is supposed to be removed from
+        # the mapping.
         self.assertIsNone(wref())
-        self.assertRaises(ValueError, document_data.get_document_data_adapter, DummyDataTypeA, DummyDataTypeB)
+        self.assertRaises(
+            ValueError,
+            document_data.get_document_data_adapter,
+            DummyDataTypeA,
+            DummyDataTypeB)
 
         # Let's add it in again
         impl_class = self._get_simple_adapter()
@@ -60,7 +69,9 @@ class TestIDocumentDataAdapter(TestCase):
 
         # Check if it got back in the mapping
         self.assertIsInstance(
-            document_data.get_document_data_adapter(DummyDataTypeA, DummyDataTypeB),
+            document_data.get_document_data_adapter(
+                DummyDataTypeA,
+                DummyDataTypeB),
             impl_class
         )
 
@@ -68,7 +79,11 @@ class TestIDocumentDataAdapter(TestCase):
         gc.collect()
         # Verify full cleanup again
         self.assertIsNone(wref())
-        self.assertRaises(ValueError, document_data.get_document_data_adapter, DummyDataTypeA, DummyDataTypeB)
+        self.assertRaises(
+            ValueError,
+            document_data.get_document_data_adapter,
+            DummyDataTypeA,
+            DummyDataTypeB)
 
 
 class TestXMLtoEBUTT3Adapter(TestCase):
@@ -78,23 +93,22 @@ class TestXMLtoEBUTT3Adapter(TestCase):
     _test_data_dir_path = os.path.join(os.path.dirname(__file__), 'test_data')
     _test_xml_path = os.path.join(_test_data_dir_path, _test_xml_file)
     _output_type = documents.EBUTT3Document
-    _expected_keys = [
-        'raw_xml'
-    ]
-    instance = None
 
     def setUp(self):
         self.instance = self._adapter_class()
+        self._expected_keys = [
+            'raw_xml'
+        ]
         self.assertIsInstance(self.instance, IDocumentDataAdapter)
 
     def _assert_output_type(self, result):
         self.assertIsInstance(result, self._output_type)
 
     def _assert_kwargs_passtrough(self, result_kwargs, expected_keys):
-        self.assertEquals(set(result_kwargs.keys()), set(expected_keys))
+        self.assertEqual(set(result_kwargs.keys()), set(expected_keys))
 
     def _get_xml(self):
-        with open(self._test_xml_path, 'r') as xml_file:
+        with open(self._test_xml_path, 'rb') as xml_file:
             xml_data = xml_file.read()
         return xml_data
 
@@ -104,7 +118,8 @@ class TestXMLtoEBUTT3Adapter(TestCase):
     def test_success(self):
         expected_keys = []
         expected_keys.extend(self._expected_keys)
-        result, res_kwargs = self.instance.convert_data(self._get_input())
+        result, res_kwargs = self.instance.convert_data(
+            self._get_input())
         self._assert_output_type(result)
         self._assert_kwargs_passtrough(res_kwargs, expected_keys)
 
@@ -114,7 +129,9 @@ class TestXMLtoEBUTT3Adapter(TestCase):
         }
         expected_keys = ['foo']
         expected_keys.extend(self._expected_keys)
-        result, res_kwargs = self.instance.convert_data(self._get_input(), **in_kwargs)
+        result, res_kwargs = self.instance.convert_data(
+            self._get_input(),
+            **in_kwargs)
         self._assert_kwargs_passtrough(res_kwargs, expected_keys)
 
     def test_sequence_id_match(self):
@@ -124,11 +141,11 @@ class TestXMLtoEBUTT3Adapter(TestCase):
         )
 
     def test_sequence_id_mismatch(self):
-        # This test emulates a document being parsed and the sequenceIdentifier not matching the
-        # expected one in the kwargs. This (in the websocket case) should cause the connection to
-        # be broken.
+        # This test emulates a document being parsed and the
+        # sequenceIdentifier not matching the expected one in the kwargs. This
+        # (in the websocket case) should cause the connection to be broken.
 
-        with self.assertRaises(UnexpectedSequenceIdentifierError) as exc:
+        with self.assertRaises(UnexpectedSequenceIdentifierError):
             self.instance.convert_data(
                 self._get_input(),
                 sequence_identifier='wrong'
@@ -138,21 +155,27 @@ class TestXMLtoEBUTT3Adapter(TestCase):
 class TestXMLtoEBUTTDAdapter(TestCase):
     _output_type = documents.EBUTTDDocument
     _adapter_class = document_data.XMLtoEBUTTDAdapter
-    _expected_keys = []
+
+    def setUp(self):
+        super().setUp()
+        self._expected_keys = []
 
     # TODO: Finish this once we have EBUTT-D parsing
 
 
 class TestEBUTT3toXMLAdapter(TestXMLtoEBUTT3Adapter):
-    _output_type = six.text_type
+    _output_type = bytes
     _adapter_class = document_data.EBUTT3toXMLAdapter
-    _expected_keys = [
-        'sequence_identifier',
-        'sequence_number',
-        'availability_time',
-        'time_base',
-        'clock_mode'
-    ]
+
+    def setUp(self):
+        super().setUp()
+        self._expected_keys = [
+            'sequence_identifier',
+            'sequence_number',
+            'availability_time',
+            'time_base',
+            'clock_mode'
+        ]
 
     def _get_input(self):
         return documents.EBUTT3Document.create_from_xml(self._get_xml())
@@ -165,8 +188,12 @@ class TestEBUTT3toXMLAdapter(TestXMLtoEBUTT3Adapter):
 
 
 class TestEBUTTDtoXMLAdapter(TestEBUTT3toXMLAdapter):
+    _output_type = bytes
     _adapter_class = document_data.EBUTTDtoXMLAdapter
-    _expected_keys = []
+
+    def setUp(self):
+        super().setUp()
+        self._expected_keys = []
 
     def _get_input(self):
         input_doc = documents.EBUTTDDocument(lang='en-GB')
@@ -182,7 +209,10 @@ class TestEBUTTDtoXMLAdapter(TestEBUTT3toXMLAdapter):
 class TestEBUTT3toEBUTTDAdapter(TestXMLtoEBUTT3Adapter):
     _adapter_class = document_data.EBUTT3toEBUTTDAdapter
     _output_type = documents.EBUTTDDocument
-    _expected_keys = []
+
+    def setUp(self):
+        super().setUp()
+        self._expected_keys = []
 
     def _get_input(self):
         return documents.EBUTT3Document.create_from_xml(self._get_xml())

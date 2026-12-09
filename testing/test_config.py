@@ -1,9 +1,10 @@
 
 from pytest import fixture, raises
-from ebu_tt_live.config import AppConfig, UniversalNodes
-import ebu_tt_live.config.node as node_config
+
 import ebu_tt_live.config.carriage as carriage_config
+import ebu_tt_live.config.node as node_config
 import ebu_tt_live.node as processing_node
+from ebu_tt_live.config import AppConfig
 from ebu_tt_live.config.common import ConfigurableComponent
 from ebu_tt_live.errors import ConfigurationError
 
@@ -79,12 +80,22 @@ def test_handover_conf():
 
     created_node_configurator = app.get_node("node1")
 
-    assert isinstance(created_node_configurator, node_config.Handover)
-    assert isinstance(created_node_configurator.component, processing_node.HandoverNode)
-    assert created_node_configurator.component._sequence_identifier == 'TestSequence1'
-    assert created_node_configurator.component._authors_group_identifier == 'TestGroup1'
-    assert isinstance(created_node_configurator._input.carriage, carriage_config.DirectInput)
-    assert isinstance(created_node_configurator.output.carriage, carriage_config.DirectOutput)
+    assert isinstance(
+        created_node_configurator,
+        node_config.Handover)
+    assert isinstance(
+        created_node_configurator.component,
+        processing_node.HandoverNode)
+    assert created_node_configurator.component._sequence_identifier == \
+        'TestSequence1'
+    assert created_node_configurator.component._authors_group_identifier == \
+        'TestGroup1'
+    assert isinstance(
+        created_node_configurator._input.carriage,
+        carriage_config.DirectInput)
+    assert isinstance(
+        created_node_configurator.output.carriage,
+        carriage_config.DirectOutput)
 
 
 def test_handover_default_conf():
@@ -121,15 +132,30 @@ def test_handover_default_conf():
 
     created_node_configurator = app.get_node("node1")
 
-    assert isinstance(created_node_configurator, node_config.Handover)
-    assert isinstance(created_node_configurator.component, processing_node.HandoverNode)
-    assert created_node_configurator.component._sequence_identifier == 'HandoverSequence1'
-    assert created_node_configurator.component._authors_group_identifier == 'AuthorsGroup1'
-    assert isinstance(created_node_configurator._input.carriage, carriage_config.DirectInput)
-    assert isinstance(created_node_configurator.output.carriage, carriage_config.DirectOutput)
+    assert isinstance(
+        created_node_configurator,
+        node_config.Handover)
+    assert isinstance(
+        created_node_configurator.component,
+        processing_node.HandoverNode)
+    assert created_node_configurator.component._sequence_identifier == \
+        'HandoverSequence1'
+    assert created_node_configurator.component._authors_group_identifier == \
+        'AuthorsGroup1'
+    assert isinstance(
+        created_node_configurator._input.carriage,
+        carriage_config.DirectInput)
+    assert isinstance(
+        created_node_configurator.output.carriage,
+        carriage_config.DirectOutput)
 
 
 def test_simple_producer_wrong_backend():
+    """ Ask for a dummy backend to process a websocket carriage,
+    which it cannot do. Generates an AttributeError because the carriage
+    adapter tries to call the ws_backend_consumer() method on the backend,
+    which the dummy backend doesn't have.
+    """
     val_source = {
         "nodes": {
             "node1": {
@@ -191,7 +217,9 @@ def test_simple_consumer_wrong_backend():
                 "input": {
                     "carriage": {
                         "type": "websocket",
-                        "connect": ["ws://localhost:9000/TestSequence2/subscribe"]
+                        "connect": [
+                            "ws://localhost:9000/TestSequence2/subscribe"
+                            ]
                     }
                 }
             }
@@ -217,7 +245,9 @@ def test_wrong_node_type():
                 "input": {
                     "carriage": {
                         "type": "websocket",
-                        "connect": ["ws://localhost:9000/TestSequence2/subscribe"]
+                        "connect": [
+                            "ws://localhost:9000/TestSequence2/subscribe"
+                            ]
                     }
                 }
             }

@@ -1,4 +1,5 @@
-from pkg_resources import ResourceManager, get_provider
+from importlib.resources import files
+
 
 
 def get_example_data(dataset_name):
@@ -7,9 +8,5 @@ def get_example_data(dataset_name):
     :param dataset_name:
     :return:
     """
-    provider = get_provider('ebu_tt_live')
-    manager = ResourceManager()
 
-    source = provider.get_resource_string(manager, 'examples/'+dataset_name)
-
-    return source
+    return files(__name__).joinpath(dataset_name).read_text(encoding="utf-8")
