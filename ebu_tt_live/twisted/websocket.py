@@ -145,7 +145,9 @@ class EBUWebsocketProtocolMixin:
         assert isinstance(
             self,
             (WebSocketClientProtocol, WebSocketServerProtocol))
-        assert isinstance(payload, bytes)
+        if not isinstance(payload, bytes):
+            raise TypeError(
+                f"payload must be bytes, got {type(payload).__name__}")
         if sequence_identifier == self._sequence_identifier:
             self.sendMessage(
                 payload=payload,

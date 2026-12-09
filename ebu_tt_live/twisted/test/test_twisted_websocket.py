@@ -536,8 +536,9 @@ class TestWSProtocolCarriageIntegration(_NewWSCommon, TestCase):
     def test_str_document_is_not_delivered(self):
         # Producer nodes emit documents as str
         doc = '<tt:tt>dummy document</tt:tt>'
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(exception=TypeError) as te:
             self._send_through_websocket(doc)
+        self.assertEqual(str(te.exception), 'payload must be bytes, got str')
         self.cons.write.assert_not_called()
 
     def test_non_ascii_str_document_is_delivered(self):
