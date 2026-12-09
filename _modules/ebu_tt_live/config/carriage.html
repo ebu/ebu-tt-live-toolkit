@@ -1,0 +1,657 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ebu_tt_live.config.carriage &mdash; EBU-TT-Live Toolkit v3.1.0  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            EBU-TT-Live Toolkit v3.1.0
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview of the EBU-TT live toolkit.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html#processing-nodes">Processing Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html#carriage-mechanisms">Carriage mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../filesystem_carriage_mechanism.html">Filesystem Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../websocket_carriage_mechanism.html">WebSocket Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../direct_carriage_mechanism.html">Direct Carriage Mechanism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scripts_and_their_functions.html">Scripts and their functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#the-ebu-run-script">The ebu-run script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#simple-producer">Simple Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#simple-consumer">Simple consumer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#user-input-producer">User Input Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#distributor">Distributor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#handover-manager">Handover Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#buffer-delay-node">Buffer Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#deduplicator-node">DeDuplicator Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#resequencer-node">Resequencer Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#retiming-delay-node">Retiming Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#ebu-tt-d-encoder">EBU-TT-D Encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../configurator.html#the-configuration-file-structure">The configuration file structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../validation.html">Document and sequence validation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html">Validation framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html#semantic-parser-patch">Semantic parser patch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../user_input_producer.html">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../user_input_producer.html#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../user_input_producer.html#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../timing_resolution.html">Timing resolution and consumer logic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../timing_resolution.html#document-timings">Document Timings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../timing_resolution.html#sequence-timings">Sequence Timings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../conversion.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../conversion.html#the-problem">The problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../conversion.html#percentages-and-the-em-square">Percentages and the EM square</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../conversion.html#the-solution">The solution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ebu_tt_live.html">Source code reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#layout-of-the-source-files">Layout of the source files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.bindings.html">bindings Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttdt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttdt</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebutts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebutts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._tts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_tts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings.pyxb_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyxb_utils</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#subpackages">Subpackages</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.carriage.html">carriage Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.filesystem"><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.clocks.html">clocks Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.local"><code class="xref py py-mod docutils literal notranslate"><span class="pre">local</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">media</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.config.html">config Package - Component configurators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.backend"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backend</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.carriage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">carriage</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.adapters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">adapters</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.clocks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clocks</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.documents.html">documents Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">documents</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_segmentation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_segmentation</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_splicer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_splicer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.bindings.converters.ebutt3_ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">document_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebuttd</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.examples.html">examples Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.examples.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">examples</span></code> Package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.node.html">node Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.delay"><code class="xref py py-mod docutils literal notranslate"><span class="pre">delay</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.distributing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distributing</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.handover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">handover</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.deduplicator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">deduplicator</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.scripts.html">scripts Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_run"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_run</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_dummy_encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_dummy_encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_interactive_shell"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_interactive_shell</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_user_input_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_user_input_consumer</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.twisted.html">twisted Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.errors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">errors</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ComponentCompatError"><code class="docutils literal notranslate"><span class="pre">ComponentCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ConfigurationError"><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DataCompatError"><code class="docutils literal notranslate"><span class="pre">DataCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DiscardElement"><code class="docutils literal notranslate"><span class="pre">DiscardElement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DocumentDiscardedError"><code class="docutils literal notranslate"><span class="pre">DocumentDiscardedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DocumentNotLoadedError"><code class="docutils literal notranslate"><span class="pre">DocumentNotLoadedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.EndOfData"><code class="docutils literal notranslate"><span class="pre">EndOfData</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ExtentMissingError"><code class="docutils literal notranslate"><span class="pre">ExtentMissingError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.IncompatibleSequenceError"><code class="docutils literal notranslate"><span class="pre">IncompatibleSequenceError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.LogicError"><code class="docutils literal notranslate"><span class="pre">LogicError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.OutsideSegmentError"><code class="docutils literal notranslate"><span class="pre">OutsideSegmentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SemanticValidationError"><code class="docutils literal notranslate"><span class="pre">SemanticValidationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SequenceNumberCollisionError"><code class="docutils literal notranslate"><span class="pre">SequenceNumberCollisionError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SequenceOverridden"><code class="docutils literal notranslate"><span class="pre">SequenceOverridden</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.StopBranchIteration"><code class="docutils literal notranslate"><span class="pre">StopBranchIteration</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError"><code class="docutils literal notranslate"><span class="pre">TimeFormatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.TimeFormatOverflowError"><code class="docutils literal notranslate"><span class="pre">TimeFormatOverflowError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedAuthorsGroupError"><code class="docutils literal notranslate"><span class="pre">UnexpectedAuthorsGroupError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError.message"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.XMLParsingFailed"><code class="docutils literal notranslate"><span class="pre">XMLParsingFailed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember.validate"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AnyType"><code class="docutils literal notranslate"><span class="pre">AnyType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AutoRegisteringABCMeta"><code class="docutils literal notranslate"><span class="pre">AutoRegisteringABCMeta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.ComparableMixin"><code class="docutils literal notranslate"><span class="pre">ComparableMixin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback.append"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback.append()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.append"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.delete_file"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.delete_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBufferStopped"><code class="docutils literal notranslate"><span class="pre">RotatingFileBufferStopped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread"><code class="docutils literal notranslate"><span class="pre">StoppableThread</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stop"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stopped"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stopped()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.tokenize_english_document"><code class="docutils literal notranslate"><span class="pre">tokenize_english_document()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.validate_types_only"><code class="docutils literal notranslate"><span class="pre">validate_types_only()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">EBU-TT-Live Toolkit v3.1.0</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">ebu_tt_live.config.carriage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for ebu_tt_live.config.carriage</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.carriage</span><span class="w"> </span><span class="kn">import</span> <span class="n">filesystem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.carriage.direct</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectCarriageImpl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.carriage.websocket</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">WebsocketConsumerCarriage</span><span class="p">,</span>
+    <span class="n">WebsocketProducerCarriage</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.strings</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CFG_FILENAME_PATTERN</span><span class="p">,</span>
+    <span class="n">CFG_MESSAGE_PATTERN</span><span class="p">,</span>
+    <span class="n">ERR_CONF_PROXY_CONF_VALUE</span><span class="p">,</span>
+    <span class="n">ERR_NO_SUCH_COMPONENT</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurableComponent</span><span class="p">,</span> <span class="n">Namespace</span>
+
+
+<span class="c1"># Memory carriage mechanism configurators</span>
+<span class="c1"># ===========================================</span>
+<div class="viewcode-block" id="DirectCommon">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.DirectCommon">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DirectCommon</span><span class="p">(</span><span class="n">ConfigurableComponent</span><span class="p">):</span>
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+
+    <span class="n">_components</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+            <span class="n">local_config</span><span class="o">=</span><span class="n">local_config</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DirectCommon.configure_component">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.DirectCommon.configure_component">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">configure_component</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="o">=</span><span class="n">local_config</span><span class="p">)</span>
+        <span class="n">component</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_components</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">local_config</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">component</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">instance</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">DirectCarriageImpl</span><span class="p">()</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">_components</span><span class="p">[</span><span class="n">local_config</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">instance</span><span class="o">.</span><span class="n">component</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">instance</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">component</span>
+
+        <span class="k">return</span> <span class="n">instance</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DirectInput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.DirectInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DirectInput</span><span class="p">(</span><span class="n">DirectCommon</span><span class="p">):</span>
+    <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="DirectOutput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.DirectOutput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DirectOutput</span><span class="p">(</span><span class="n">DirectCommon</span><span class="p">):</span>
+    <span class="k">pass</span></div>
+
+
+
+<span class="c1"># File-based carriage mechanism configurators</span>
+<span class="c1"># ===========================================</span>
+<div class="viewcode-block" id="FilesystemOutput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.FilesystemOutput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FilesystemOutput</span><span class="p">(</span><span class="n">ConfigurableComponent</span><span class="p">):</span>
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;folder&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s1">&#39;./export&#39;</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;The output folder/directory. Folder is created if it does not exist. Existing files are overwritten.&#39;</span>
+    <span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;filename_pattern&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">CFG_FILENAME_PATTERN</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;File name pattern. It needs to contain </span><span class="si">{counter}</span><span class="s1"> format parameter.&#39;</span>
+    <span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;message_filename_pattern&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">CFG_MESSAGE_PATTERN</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;File name pattern. It needs to contain </span><span class="si">{counter}</span><span class="s1"> format parameter.&#39;</span>
+    <span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;rotating_buf&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;Rotating buffer size. This will keep the last N number of files created in the folder or all if N is zero.&#39;</span>
+    <span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;suppress_manifest&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;Suppress output of a manifest file (default false)&#39;</span>
+    <span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">FilesystemProducerImpl</span><span class="p">(</span>
+            <span class="n">dirpath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">folder</span><span class="p">,</span>
+            <span class="n">file_name_pattern</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">filename_pattern</span><span class="p">,</span>
+            <span class="n">message_file_name_pattern</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">message_filename_pattern</span><span class="p">,</span>
+            <span class="n">circular_buf_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">rotating_buf</span><span class="p">,</span>
+            <span class="n">suppress_manifest</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">suppress_manifest</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="FilesystemInput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.FilesystemInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FilesystemInput</span><span class="p">(</span><span class="n">ConfigurableComponent</span><span class="p">):</span>
+
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span><span class="s1">&#39;manifest_file&#39;</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;The timing manifest file for importing files&#39;</span><span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;tail&#39;</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;Keep the manifest open and wait for new input much like UNIX</span><span class="se">\&#39;</span><span class="s1">s tail -f command&#39;</span>
+    <span class="p">)</span>
+    <span class="n">_fs_reader</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">FilesystemConsumerImpl</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fs_reader</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">FilesystemReader</span><span class="p">(</span>
+            <span class="n">manifest_path</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">manifest_file</span><span class="p">,</span>
+            <span class="n">do_tail</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">tail</span><span class="p">,</span>
+            <span class="n">custom_consumer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">component</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FilesystemInput.start">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.FilesystemInput.start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fs_reader</span><span class="o">.</span><span class="n">resume_reading</span><span class="p">()</span></div>
+</div>
+
+
+
+<span class="c1"># Websocket carriage mechanism configurators</span>
+<span class="c1"># ==========================================</span>
+<div class="viewcode-block" id="str_to_url_converter">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.str_to_url_converter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">str_to_url_converter</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">urlparse</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parsed</span></div>
+
+
+
+<div class="viewcode-block" id="parse_url_list">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.parse_url_list">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_url_list</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">parsed_value</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
+            <span class="n">parsed_value</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">str_to_url_converter</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">parsed_value</span></div>
+
+
+<span class="n">proxy_regex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^((?P&lt;protocol&gt;.+?)://)?(?P&lt;host&gt;[^:]+?):(?P&lt;port&gt;[0-9]+)$&#39;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="parse_proxy_address">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.parse_proxy_address">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_proxy_address</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">proxy_regex</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+        <span class="c1"># Ignoring the protocol part for now as it is only a http proxy</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;host&#39;</span><span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;host&#39;</span><span class="p">),</span> <span class="s1">&#39;port&#39;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;port&#39;</span><span class="p">))}</span>
+    <span class="k">elif</span> <span class="n">value</span><span class="p">:</span>
+        <span class="c1"># In this case something was provided that isn&#39;t a falsy value but the parsing failed.</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span>
+            <span class="n">ERR_CONF_PROXY_CONF_VALUE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">value</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="WebsocketLegacyBase">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketLegacyBase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketLegacyBase</span><span class="p">(</span><span class="n">ConfigurableComponent</span><span class="p">):</span>
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span><span class="s1">&#39;uri&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">&#39;ws://localhost:9001&#39;</span><span class="p">,</span> <span class="n">from_string_converter</span><span class="o">=</span><span class="n">str_to_url_converter</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="WebsocketLegacyOutput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketLegacyOutput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketLegacyOutput</span><span class="p">(</span><span class="n">WebsocketLegacyBase</span><span class="p">):</span>
+
+    <span class="n">_backend_producer</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_looping_call</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">WebsocketProducerCarriage</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="WebsocketLegacyOutput.start">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketLegacyOutput.start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend_producer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">wsl_backend_producer</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">uri</span><span class="p">,</span> <span class="n">custom_producer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">component</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WebsocketLegacyInput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketLegacyInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketLegacyInput</span><span class="p">(</span><span class="n">WebsocketLegacyBase</span><span class="p">):</span>
+
+    <span class="n">_backend_consumer</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;proxy&#39;</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;HTTP proxy in format ADDR:PORT&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">from_string_converter</span><span class="o">=</span><span class="n">parse_proxy_address</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">WebsocketConsumerCarriage</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="WebsocketLegacyInput.start">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketLegacyInput.start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend_consumer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">wsl_backend_consumer</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">uri</span><span class="p">,</span> <span class="n">custom_consumer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">component</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WebsocketBase">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketBase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketBase</span><span class="p">(</span><span class="n">ConfigurableComponent</span><span class="p">):</span>
+
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;listen&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;Socket to listen on i.e: ws://ADDR:PORT&#39;</span><span class="p">,</span>
+        <span class="n">from_string_converter</span><span class="o">=</span><span class="n">str_to_url_converter</span>
+    <span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span><span class="s1">&#39;connect&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span> <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;List of connections to make&#39;</span><span class="p">)</span>
+    <span class="n">required_config</span><span class="o">.</span><span class="n">add_option</span><span class="p">(</span>
+        <span class="s1">&#39;proxy&#39;</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s1">&#39;HTTP proxy in format ADDR:PORT&#39;</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">from_string_converter</span><span class="o">=</span><span class="n">parse_proxy_address</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="WebsocketOutput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketOutput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketOutput</span><span class="p">(</span><span class="n">WebsocketBase</span><span class="p">):</span>
+
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">_backend_producer</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="c1"># from_string_converter does not work for lists in configman :( Doing it manually here</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span> <span class="o">=</span> <span class="n">parse_url_list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">WebsocketProducerCarriage</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="WebsocketOutput.start">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketOutput.start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend_producer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">ws_backend_producer</span><span class="p">(</span>
+            <span class="n">custom_producer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">component</span><span class="p">,</span>
+            <span class="n">listen</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">listen</span><span class="p">,</span>
+            <span class="n">connect</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span><span class="p">,</span>
+            <span class="n">proxy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">proxy</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WebsocketInput">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebsocketInput</span><span class="p">(</span><span class="n">WebsocketBase</span><span class="p">):</span>
+
+    <span class="n">required_config</span> <span class="o">=</span> <span class="n">Namespace</span><span class="p">()</span>
+    <span class="n">_backend_consumer</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">local_config</span><span class="p">)</span>
+        <span class="c1"># from_string_converter does not work for lists in configman :( Doing it manually here</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span> <span class="o">=</span> <span class="n">parse_url_list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">component</span> <span class="o">=</span> <span class="n">WebsocketConsumerCarriage</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">register_component_start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<div class="viewcode-block" id="WebsocketInput.start">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.WebsocketInput.start">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_backend_consumer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend</span><span class="o">.</span><span class="n">ws_backend_consumer</span><span class="p">(</span>
+            <span class="n">custom_consumer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">component</span><span class="p">,</span>
+            <span class="n">listen</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">listen</span><span class="p">,</span>
+            <span class="n">connect</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">connect</span><span class="p">,</span>
+            <span class="n">proxy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">proxy</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<span class="n">producer_carriage_by_type</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;websocket&#39;</span><span class="p">:</span> <span class="n">WebsocketOutput</span><span class="p">,</span>
+    <span class="s1">&#39;websocket-legacy&#39;</span><span class="p">:</span> <span class="n">WebsocketLegacyOutput</span><span class="p">,</span>
+    <span class="s1">&#39;filesystem&#39;</span><span class="p">:</span> <span class="n">FilesystemOutput</span><span class="p">,</span>
+    <span class="s1">&#39;direct&#39;</span><span class="p">:</span> <span class="n">DirectOutput</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="get_producer_carriage">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.get_producer_carriage">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_producer_carriage</span><span class="p">(</span><span class="n">carriage_type</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">producer_carriage_by_type</span><span class="p">[</span><span class="n">carriage_type</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span>
+            <span class="n">ERR_NO_SUCH_COMPONENT</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">type_name</span><span class="o">=</span><span class="n">carriage_type</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="n">consumer_carriage_by_type</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;websocket&#39;</span><span class="p">:</span> <span class="n">WebsocketInput</span><span class="p">,</span>
+    <span class="s1">&#39;websocket-legacy&#39;</span><span class="p">:</span> <span class="n">WebsocketLegacyInput</span><span class="p">,</span>
+    <span class="s1">&#39;direct&#39;</span><span class="p">:</span> <span class="n">DirectInput</span><span class="p">,</span>
+    <span class="s1">&#39;filesystem&#39;</span><span class="p">:</span>  <span class="n">FilesystemInput</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="get_consumer_carriage">
+<a class="viewcode-back" href="../../../ebu_tt_live.config.html#ebu_tt_live.config.carriage.get_consumer_carriage">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_consumer_carriage</span><span class="p">(</span><span class="n">carriage_type</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">consumer_carriage_by_type</span><span class="p">[</span><span class="n">carriage_type</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span>
+            <span class="n">ERR_NO_SUCH_COMPONENT</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">type_name</span><span class="o">=</span><span class="n">carriage_type</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017, European Broadcasting Union.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
