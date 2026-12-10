@@ -3,7 +3,7 @@ name: Build the documentation and the UI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
 
 jobs:
@@ -16,9 +16,9 @@ jobs:
       - name: Skip publishing to GitHub Pages
         env:
           REF_NAME: ${{ github.ref }}
-        if: ${{ 'refs/head/master' != env.REF_NAME }}
+        if: ${{ 'refs/head/main' != env.REF_NAME }}
         run: |
-          echo "This is NOT a push to master branch, not pushing to github-pages"
+          echo "This is NOT a push to main branch, not pushing to github-pages"
       - uses: actions/checkout@v7
       - name: Clean docs
         run: |
@@ -60,7 +60,7 @@ jobs:
       - name: Publish to GitHub Pages
         env:
           GITHUB_REF: ${{ github.ref }}
-        if: ${{ env.GITHUB_REF == 'refs/heads/master' }}
+        if: ${{ env.GITHUB_REF == 'refs/heads/main' }}
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
@@ -72,9 +72,9 @@ jobs:
       - name: Skip publishing to GitHub Pages
         env:
           GITHUB_REF: ${{ github.ref }}
-        if: ${{ env.GITHUB_REF != 'refs/heads/master' }}
+        if: ${{ env.GITHUB_REF != 'refs/heads/main' }}
         run: |
-          echo "This is NOT a push to master branch, not pushing to github-pages"
+          echo "This is NOT a push to main branch, not pushing to github-pages"
           echo "ref is ${{ env.GITHUB_REF }}"
       - name: Build notification
         if: always() && env.SLACK_WEBHOOK_URL != ''
