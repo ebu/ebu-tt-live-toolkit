@@ -1,0 +1,825 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>carriage Package &mdash; EBU-TT-Live Toolkit v3.1.0  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="clocks Package" href="ebu_tt_live.clocks.html" />
+    <link rel="prev" title="validation package" href="ebu_tt_live.bindings.validation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            EBU-TT-Live Toolkit v3.1.0
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview of the EBU-TT live toolkit.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#processing-nodes">Processing Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#carriage-mechanisms">Carriage mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystem_carriage_mechanism.html">Filesystem Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="websocket_carriage_mechanism.html">WebSocket Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="direct_carriage_mechanism.html">Direct Carriage Mechanism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scripts_and_their_functions.html">Scripts and their functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#the-ebu-run-script">The ebu-run script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-producer">Simple Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-consumer">Simple consumer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#user-input-producer">User Input Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#distributor">Distributor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#handover-manager">Handover Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#buffer-delay-node">Buffer Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#deduplicator-node">DeDuplicator Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#resequencer-node">Resequencer Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#retiming-delay-node">Retiming Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#ebu-tt-d-encoder">EBU-TT-D Encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configurator.html#the-configuration-file-structure">The configuration file structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Document and sequence validation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html">Validation framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html#semantic-parser-patch">Semantic parser patch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_input_producer.html">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timing_resolution.html">Timing resolution and consumer logic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#document-timings">Document Timings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#sequence-timings">Sequence Timings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conversion.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="conversion.html#the-problem">The problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="conversion.html#percentages-and-the-em-square">Percentages and the EM square</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="conversion.html#the-solution">The solution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="ebu_tt_live.html">Source code reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#layout-of-the-source-files">Layout of the source files</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ebu_tt_live.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.bindings.html">bindings Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttdt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttdt</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebutts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebutts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._tts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_tts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings.pyxb_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyxb_utils</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#subpackages">Subpackages</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">carriage Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.carriage.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.carriage.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.carriage.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.carriage.filesystem"><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.carriage.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.clocks.html">clocks Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.local"><code class="xref py py-mod docutils literal notranslate"><span class="pre">local</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">media</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.config.html">config Package - Component configurators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.backend"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backend</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.carriage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">carriage</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.adapters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">adapters</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.clocks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clocks</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.documents.html">documents Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">documents</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_segmentation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_segmentation</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_splicer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_splicer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.bindings.converters.ebutt3_ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">document_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebuttd</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.examples.html">examples Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.examples.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">examples</span></code> Package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.node.html">node Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.delay"><code class="xref py py-mod docutils literal notranslate"><span class="pre">delay</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.distributing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distributing</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.handover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">handover</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.deduplicator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">deduplicator</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.scripts.html">scripts Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_run"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_run</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_dummy_encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_dummy_encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_interactive_shell"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_interactive_shell</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_user_input_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_user_input_consumer</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.twisted.html">twisted Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.errors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">errors</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ComponentCompatError"><code class="docutils literal notranslate"><span class="pre">ComponentCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ConfigurationError"><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DataCompatError"><code class="docutils literal notranslate"><span class="pre">DataCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DiscardElement"><code class="docutils literal notranslate"><span class="pre">DiscardElement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentDiscardedError"><code class="docutils literal notranslate"><span class="pre">DocumentDiscardedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentNotLoadedError"><code class="docutils literal notranslate"><span class="pre">DocumentNotLoadedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.EndOfData"><code class="docutils literal notranslate"><span class="pre">EndOfData</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ExtentMissingError"><code class="docutils literal notranslate"><span class="pre">ExtentMissingError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.IncompatibleSequenceError"><code class="docutils literal notranslate"><span class="pre">IncompatibleSequenceError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.LogicError"><code class="docutils literal notranslate"><span class="pre">LogicError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.OutsideSegmentError"><code class="docutils literal notranslate"><span class="pre">OutsideSegmentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SemanticValidationError"><code class="docutils literal notranslate"><span class="pre">SemanticValidationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceNumberCollisionError"><code class="docutils literal notranslate"><span class="pre">SequenceNumberCollisionError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceOverridden"><code class="docutils literal notranslate"><span class="pre">SequenceOverridden</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.StopBranchIteration"><code class="docutils literal notranslate"><span class="pre">StopBranchIteration</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError"><code class="docutils literal notranslate"><span class="pre">TimeFormatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatOverflowError"><code class="docutils literal notranslate"><span class="pre">TimeFormatOverflowError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedAuthorsGroupError"><code class="docutils literal notranslate"><span class="pre">UnexpectedAuthorsGroupError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError.message"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.XMLParsingFailed"><code class="docutils literal notranslate"><span class="pre">XMLParsingFailed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember.validate"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AnyType"><code class="docutils literal notranslate"><span class="pre">AnyType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AutoRegisteringABCMeta"><code class="docutils literal notranslate"><span class="pre">AutoRegisteringABCMeta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.ComparableMixin"><code class="docutils literal notranslate"><span class="pre">ComparableMixin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback.append"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback.append()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.append"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.delete_file"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.delete_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBufferStopped"><code class="docutils literal notranslate"><span class="pre">RotatingFileBufferStopped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread"><code class="docutils literal notranslate"><span class="pre">StoppableThread</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stop"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stopped"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stopped()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.tokenize_english_document"><code class="docutils literal notranslate"><span class="pre">tokenize_english_document()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.validate_types_only"><code class="docutils literal notranslate"><span class="pre">validate_types_only()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">EBU-TT-Live Toolkit v3.1.0</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ebu_tt_live.html">Source code reference</a></li>
+      <li class="breadcrumb-item active">carriage Package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ebu_tt_live.carriage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="ebu_tt_live.bindings.validation.html" class="btn btn-neutral float-left" title="validation package" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ebu_tt_live.clocks.html" class="btn btn-neutral float-right" title="clocks Package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="carriage-package">
+<h1>carriage Package<a class="headerlink" href="#carriage-package" title="Link to this heading"></a></h1>
+<section id="module-ebu_tt_live.carriage.interface">
+<span id="interface-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.carriage.interface" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.ICarriageMechanism">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.interface.</span></span><span class="sig-name descname"><span class="pre">ICarriageMechanism</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#ICarriageMechanism"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.ICarriageMechanism" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Basic interface for the carriage mechanisms</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.ICarriageMechanism.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.interface.ICarriageMechanism.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.interface.</span></span><span class="sig-name descname"><span class="pre">IConsumerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IConsumerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.interface.ICarriageMechanism" title="ebu_tt_live.carriage.interface.ICarriageMechanism"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICarriageMechanism</span></code></a></p>
+<p>Carriage mechanism interface for consumer nodes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage.consumer_node">
+<span class="property"><span class="k"><span class="pre">abstract</span></span><span class="w"> </span><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">consumer_node</span></span><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage.consumer_node" title="Link to this definition"></a></dt>
+<dd><p>Node accessor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage.on_new_data">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">on_new_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IConsumerCarriage.on_new_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage.on_new_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific preprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> – Extra parameters to send down</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage.provides">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">provides</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IConsumerCarriage.provides"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage.provides" title="Link to this definition"></a></dt>
+<dd><p>Data type provided</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IConsumerCarriage.register_consumer_node">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">register_consumer_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IConsumerCarriage.register_consumer_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IConsumerCarriage.register_consumer_node" title="Link to this definition"></a></dt>
+<dd><p>Register the consumer node in the carriage mechanism</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node</strong></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.interface.</span></span><span class="sig-name descname"><span class="pre">IProducerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IProducerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.interface.ICarriageMechanism" title="ebu_tt_live.carriage.interface.ICarriageMechanism"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICarriageMechanism</span></code></a></p>
+<p>Carriage mechanism interface for producer nodes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.emit_data">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IProducerCarriage.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.emit_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific postprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kwargs</strong> – Extra parameters to send down</p></li>
+<li><p><strong>data</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.expects">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">expects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IProducerCarriage.expects"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.expects" title="Link to this definition"></a></dt>
+<dd><p>Data type expected</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.producer_node">
+<span class="property"><span class="k"><span class="pre">abstract</span></span><span class="w"> </span><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">producer_node</span></span><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.producer_node" title="Link to this definition"></a></dt>
+<dd><p>Node accessor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.register_producer_node">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">register_producer_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IProducerCarriage.register_producer_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.register_producer_node" title="Link to this definition"></a></dt>
+<dd><p>Register the producer node in the carriage mechanism</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node</strong> – The node to connect to.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.interface.IProducerCarriage.resume_producing">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resume_producing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/interface.html#IProducerCarriage.resume_producing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.interface.IProducerCarriage.resume_producing" title="Link to this definition"></a></dt>
+<dd><p>This makes sure that the producers can be pulled. This is good for timer or manual triggering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.carriage.base">
+<span id="base-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.carriage.base" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.base.</span></span><span class="sig-name descname"><span class="pre">AbstractCarriage</span></span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractCarriage.is_document">
+<span class="sig-name descname"><span class="pre">is_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractCarriage.is_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractCarriage.is_document" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractCombinedCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.base.</span></span><span class="sig-name descname"><span class="pre">AbstractCombinedCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractCombinedCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractCombinedCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage" title="ebu_tt_live.carriage.base.AbstractConsumerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractConsumerCarriage</span></code></a>, <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage" title="ebu_tt_live.carriage.base.AbstractProducerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractProducerCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractCombinedCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractCombinedCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractConsumerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.base.</span></span><span class="sig-name descname"><span class="pre">AbstractConsumerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractConsumerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.interface.IConsumerCarriage" title="ebu_tt_live.carriage.interface.IConsumerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">IConsumerCarriage</span></code></a>, <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractCarriage" title="ebu_tt_live.carriage.base.AbstractCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractConsumerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractConsumerCarriage.consumer_node">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">consumer_node</span></span><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage.consumer_node" title="Link to this definition"></a></dt>
+<dd><p>Node accessor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractConsumerCarriage.register_consumer_node">
+<span class="sig-name descname"><span class="pre">register_consumer_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractConsumerCarriage.register_consumer_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage.register_consumer_node" title="Link to this definition"></a></dt>
+<dd><p>Register the consumer node in the carriage mechanism</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node</strong></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractProducerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.base.</span></span><span class="sig-name descname"><span class="pre">AbstractProducerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractProducerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.interface.IProducerCarriage" title="ebu_tt_live.carriage.interface.IProducerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">IProducerCarriage</span></code></a>, <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractCarriage" title="ebu_tt_live.carriage.base.AbstractCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractProducerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractProducerCarriage.producer_node">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">producer_node</span></span><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage.producer_node" title="Link to this definition"></a></dt>
+<dd><p>Node accessor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractProducerCarriage.register_producer_node">
+<span class="sig-name descname"><span class="pre">register_producer_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractProducerCarriage.register_producer_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage.register_producer_node" title="Link to this definition"></a></dt>
+<dd><p>Register the producer node in the carriage mechanism</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node</strong> – The node to connect to.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.base.AbstractProducerCarriage.resume_producing">
+<span class="sig-name descname"><span class="pre">resume_producing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/base.html#AbstractProducerCarriage.resume_producing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage.resume_producing" title="Link to this definition"></a></dt>
+<dd><p>This makes sure that the producers can be pulled. This is good for timer or manual triggering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.carriage.direct">
+<span id="direct-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.carriage.direct" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.direct.DirectCarriageImpl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.direct.</span></span><span class="sig-name descname"><span class="pre">DirectCarriageImpl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/direct.html#DirectCarriageImpl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.direct.DirectCarriageImpl" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractCombinedCarriage" title="ebu_tt_live.carriage.base.AbstractCombinedCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractCombinedCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.direct.DirectCarriageImpl.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.direct.DirectCarriageImpl.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.direct.DirectCarriageImpl.emit_data">
+<span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/direct.html#DirectCarriageImpl.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.direct.DirectCarriageImpl.emit_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific postprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kwargs</strong> – Extra parameters to send down</p></li>
+<li><p><strong>data</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.direct.DirectCarriageImpl.on_new_data">
+<span class="sig-name descname"><span class="pre">on_new_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/direct.html#DirectCarriageImpl.on_new_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.direct.DirectCarriageImpl.on_new_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific preprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> – Extra parameters to send down</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.direct.DirectCarriageImpl.resume_producing">
+<span class="sig-name descname"><span class="pre">resume_producing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/direct.html#DirectCarriageImpl.resume_producing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.direct.DirectCarriageImpl.resume_producing" title="Link to this definition"></a></dt>
+<dd><p>This makes sure that the producers can be pulled. This is good for timer or manual triggering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.carriage.filesystem">
+<span id="filesystem-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.carriage.filesystem" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.filesystem.</span></span><span class="sig-name descname"><span class="pre">FilesystemConsumerImpl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemConsumerImpl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage" title="ebu_tt_live.carriage.base.AbstractConsumerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractConsumerCarriage</span></code></a></p>
+<p>This class is responsible for setting the document object from the xml and
+set its availability time.
+The document is then sent to the node.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl.on_new_data">
+<span class="sig-name descname"><span class="pre">on_new_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemConsumerImpl.on_new_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemConsumerImpl.on_new_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific preprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> – Extra parameters to send down</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemProducerImpl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.filesystem.</span></span><span class="sig-name descname"><span class="pre">FilesystemProducerImpl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemProducerImpl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemProducerImpl" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage" title="ebu_tt_live.carriage.base.AbstractProducerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractProducerCarriage</span></code></a></p>
+<p>This class implements a carriage mechanism to output produced documents
+to the file system. Its constructor takes a mandatory argument : the path
+to the desired output folder. If the folder does not exist it will be
+created.
+Each document handled by this carriage implementation is written in an xml
+file in the output folder.
+Along with the xml files, a manifest_sequenceIdentifier.txt file is also
+written in the output folder.
+Each time an xml file is written, a line using the following format is
+added to the manifest :</p>
+<p><cite>availability_time,path_to_xml_file</cite></p>
+<p>The manifest file gives the availability time for each document along with
+the path to the corresponding document.
+The timeline used for the availability times is the same as the one used in
+the documents, indeed the carriage implementation uses the same clock (or
+time reference) as the node that produces the documents.
+The writing order and thus the reading order is from top to bottom. Please
+note that depending on the timebase used by the producer node time may loop
+(going to the next day). It can loop with <cite>ttp:timeBase=”clock”</cite> or
+<cite>ttp:timeBase=”smpte”</cite>, but not with <cite>ttp:timeBase=”media”</cite>.
+If the output folder already exists and it contains a
+manifest_sequenceIdentifier.txt file for the same document sequence, the
+last line of the existing manifest file is parsed to get the last used
+sequence number and the current sequence is set to start from the next
+sequence number.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.check_availability_time">
+<span class="sig-name descname"><span class="pre">check_availability_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">availability_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemProducerImpl.check_availability_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.check_availability_time" title="Link to this definition"></a></dt>
+<dd><p>Make sure we have a suitable timedelta value sent down from upstream
+as availability_time. If the value is None or unusable use the default
+clock to derive an availability time for the current document. (This
+does not check if the value is within valid range)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sequence_identifier</strong> – remember default clock used per sequence</p></li>
+<li><p><strong>time_base</strong> – document time base</p></li>
+<li><p><strong>clock_mode</strong> – in clock timebase this parameter is needed</p></li>
+<li><p><strong>availability_time</strong> – provided availability_time from upstream</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a valid availability_time (timedelta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.emit_data">
+<span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence_number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">availability_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemProducerImpl.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.emit_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific postprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kwargs</strong> – Extra parameters to send down</p></li>
+<li><p><strong>data</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.resume_producing">
+<span class="sig-name descname"><span class="pre">resume_producing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemProducerImpl.resume_producing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemProducerImpl.resume_producing" title="Link to this definition"></a></dt>
+<dd><p>This makes sure that the producers can be pulled. This is good for timer or manual triggering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemReader">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.filesystem.</span></span><span class="sig-name descname"><span class="pre">FilesystemReader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manifest_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_consumer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_tail</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemReader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemReader" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This class is responsible for reading the manifest file and sending the
+corresponding availability times and xml file’s content to its
+_custom_consumer. Important note : the manifest file and the xml documents
+have to be in the same folder (it is the default behavior of the producer).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.FilesystemReader.resume_reading">
+<span class="sig-name descname"><span class="pre">resume_reading</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#FilesystemReader.resume_reading"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.FilesystemReader.resume_reading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.timedelta_to_str_manifest">
+<span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.filesystem.</span></span><span class="sig-name descname"><span class="pre">timedelta_to_str_manifest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#timedelta_to_str_manifest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.timedelta_to_str_manifest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.filesystem.timestr_manifest_to_timedelta">
+<span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.filesystem.</span></span><span class="sig-name descname"><span class="pre">timestr_manifest_to_timedelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/filesystem.html#timestr_manifest_to_timedelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.filesystem.timestr_manifest_to_timedelta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.carriage.websocket">
+<span id="websocket-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.carriage.websocket" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.websocket.</span></span><span class="sig-name descname"><span class="pre">WebsocketConsumerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketConsumerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractConsumerCarriage" title="ebu_tt_live.carriage.base.AbstractConsumerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractConsumerCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage.on_new_data">
+<span class="sig-name descname"><span class="pre">on_new_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketConsumerCarriage.on_new_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketConsumerCarriage.on_new_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific preprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> – Extra parameters to send down</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketProducerCarriage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.carriage.websocket.</span></span><span class="sig-name descname"><span class="pre">WebsocketProducerCarriage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketProducerCarriage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketProducerCarriage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.carriage.base.AbstractProducerCarriage" title="ebu_tt_live.carriage.base.AbstractProducerCarriage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractProducerCarriage</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.auto_register_impl">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_register_impl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.auto_register_impl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.emit_data">
+<span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketProducerCarriage.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.emit_data" title="Link to this definition"></a></dt>
+<dd><p>Implement protocol specific postprocessing here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kwargs</strong> – Extra parameters to send down</p></li>
+<li><p><strong>data</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.register_backend_producer">
+<span class="sig-name descname"><span class="pre">register_backend_producer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">producer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketProducerCarriage.register_backend_producer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.register_backend_producer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.resume_producing">
+<span class="sig-name descname"><span class="pre">resume_producing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/carriage/websocket.html#WebsocketProducerCarriage.resume_producing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.carriage.websocket.WebsocketProducerCarriage.resume_producing" title="Link to this definition"></a></dt>
+<dd><p>This makes sure that the producers can be pulled. This is good for timer or manual triggering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ebu_tt_live.bindings.validation.html" class="btn btn-neutral float-left" title="validation package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ebu_tt_live.clocks.html" class="btn btn-neutral float-right" title="clocks Package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017, European Broadcasting Union.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

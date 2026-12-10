@@ -1,0 +1,819 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twisted Package &mdash; EBU-TT-Live Toolkit v3.1.0  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="scripts Package" href="ebu_tt_live.scripts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            EBU-TT-Live Toolkit v3.1.0
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview of the EBU-TT live toolkit.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#processing-nodes">Processing Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#carriage-mechanisms">Carriage mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystem_carriage_mechanism.html">Filesystem Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="websocket_carriage_mechanism.html">WebSocket Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="direct_carriage_mechanism.html">Direct Carriage Mechanism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scripts_and_their_functions.html">Scripts and their functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#the-ebu-run-script">The ebu-run script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-producer">Simple Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-consumer">Simple consumer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#user-input-producer">User Input Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#distributor">Distributor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#handover-manager">Handover Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#buffer-delay-node">Buffer Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#deduplicator-node">DeDuplicator Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#resequencer-node">Resequencer Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#retiming-delay-node">Retiming Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#ebu-tt-d-encoder">EBU-TT-D Encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configurator.html#the-configuration-file-structure">The configuration file structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Document and sequence validation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html">Validation framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html#semantic-parser-patch">Semantic parser patch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_input_producer.html">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timing_resolution.html">Timing resolution and consumer logic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#document-timings">Document Timings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#sequence-timings">Sequence Timings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conversion.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="conversion.html#the-problem">The problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="conversion.html#percentages-and-the-em-square">Percentages and the EM square</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="conversion.html#the-solution">The solution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="ebu_tt_live.html">Source code reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#layout-of-the-source-files">Layout of the source files</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ebu_tt_live.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.bindings.html">bindings Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttdt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttdt</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebutts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebutts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._tts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_tts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings.pyxb_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyxb_utils</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#subpackages">Subpackages</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.carriage.html">carriage Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.filesystem"><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.clocks.html">clocks Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.local"><code class="xref py py-mod docutils literal notranslate"><span class="pre">local</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">media</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.config.html">config Package - Component configurators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.backend"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backend</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.carriage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">carriage</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.adapters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">adapters</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.clocks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clocks</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.documents.html">documents Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">documents</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_segmentation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_segmentation</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_splicer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_splicer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.bindings.converters.ebutt3_ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">document_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebuttd</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.examples.html">examples Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.examples.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">examples</span></code> Package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.node.html">node Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.delay"><code class="xref py py-mod docutils literal notranslate"><span class="pre">delay</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.distributing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distributing</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.handover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">handover</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.deduplicator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">deduplicator</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.scripts.html">scripts Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_run"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_run</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_dummy_encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_dummy_encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_interactive_shell"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_interactive_shell</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_user_input_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_user_input_consumer</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">twisted Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.twisted.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.twisted.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-ebu_tt_live.twisted.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.errors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">errors</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ComponentCompatError"><code class="docutils literal notranslate"><span class="pre">ComponentCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ConfigurationError"><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DataCompatError"><code class="docutils literal notranslate"><span class="pre">DataCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DiscardElement"><code class="docutils literal notranslate"><span class="pre">DiscardElement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentDiscardedError"><code class="docutils literal notranslate"><span class="pre">DocumentDiscardedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentNotLoadedError"><code class="docutils literal notranslate"><span class="pre">DocumentNotLoadedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.EndOfData"><code class="docutils literal notranslate"><span class="pre">EndOfData</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ExtentMissingError"><code class="docutils literal notranslate"><span class="pre">ExtentMissingError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.IncompatibleSequenceError"><code class="docutils literal notranslate"><span class="pre">IncompatibleSequenceError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.LogicError"><code class="docutils literal notranslate"><span class="pre">LogicError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.OutsideSegmentError"><code class="docutils literal notranslate"><span class="pre">OutsideSegmentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SemanticValidationError"><code class="docutils literal notranslate"><span class="pre">SemanticValidationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceNumberCollisionError"><code class="docutils literal notranslate"><span class="pre">SequenceNumberCollisionError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceOverridden"><code class="docutils literal notranslate"><span class="pre">SequenceOverridden</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.StopBranchIteration"><code class="docutils literal notranslate"><span class="pre">StopBranchIteration</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError"><code class="docutils literal notranslate"><span class="pre">TimeFormatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatOverflowError"><code class="docutils literal notranslate"><span class="pre">TimeFormatOverflowError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedAuthorsGroupError"><code class="docutils literal notranslate"><span class="pre">UnexpectedAuthorsGroupError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError.message"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.XMLParsingFailed"><code class="docutils literal notranslate"><span class="pre">XMLParsingFailed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember.validate"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AnyType"><code class="docutils literal notranslate"><span class="pre">AnyType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AutoRegisteringABCMeta"><code class="docutils literal notranslate"><span class="pre">AutoRegisteringABCMeta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.ComparableMixin"><code class="docutils literal notranslate"><span class="pre">ComparableMixin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback.append"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback.append()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.append"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.delete_file"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.delete_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBufferStopped"><code class="docutils literal notranslate"><span class="pre">RotatingFileBufferStopped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread"><code class="docutils literal notranslate"><span class="pre">StoppableThread</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stop"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stopped"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stopped()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.tokenize_english_document"><code class="docutils literal notranslate"><span class="pre">tokenize_english_document()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.validate_types_only"><code class="docutils literal notranslate"><span class="pre">validate_types_only()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">EBU-TT-Live Toolkit v3.1.0</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ebu_tt_live.html">Source code reference</a></li>
+      <li class="breadcrumb-item active">twisted Package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ebu_tt_live.twisted.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="ebu_tt_live.scripts.html" class="btn btn-neutral float-left" title="scripts Package" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="twisted-package">
+<h1>twisted Package<a class="headerlink" href="#twisted-package" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+</section>
+<section id="module-ebu_tt_live.twisted.base">
+<span id="base-module"></span><span id="module-ebu_tt_live.twisted"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.twisted.base" title="Link to this heading"></a></h2>
+</section>
+<section id="module-ebu_tt_live.twisted.node">
+<span id="node-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.twisted.node" title="Link to this heading"></a></h2>
+</section>
+<section id="module-ebu_tt_live.twisted.websocket">
+<span id="websocket-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.twisted.websocket" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientFactory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">BroadcastClientFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consumer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">producer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientFactory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.twisted.websocket.BroadcastFactoryCommon" title="ebu_tt_live.twisted.websocket.BroadcastFactoryCommon"><code class="xref py py-class docutils literal notranslate"><span class="pre">BroadcastFactoryCommon</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketClientFactory</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientFactory.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientFactory.connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientFactory.connect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientFactory.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientFactory.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientFactory.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientFactory.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientFactory.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientFactory.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">BroadcastClientProtocol</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientProtocol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin" title="ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">EBUWebsocketProtocolMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketClientProtocol</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientProtocol.connectionLost">
+<span class="sig-name descname"><span class="pre">connectionLost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Failure</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;twisted.python.failure.Failure</span> <span class="pre">twisted.internet.error.ConnectionDone:</span> <span class="pre">Connection</span> <span class="pre">was</span> <span class="pre">closed</span> <span class="pre">cleanly.&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientProtocol.connectionLost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientProtocol.connectionLost" title="Link to this definition"></a></dt>
+<dd><p>Called when the connection is shut down.</p>
+<p>Clear any circular references here, and any external references
+to this Protocol.  The connection has been closed.</p>
+<p>&#64;type reason: L{twisted.python.failure.Failure}</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientProtocol.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientProtocol.onMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientProtocol.onMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onMessage()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientProtocol.onOpen">
+<span class="sig-name descname"><span class="pre">onOpen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientProtocol.onOpen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientProtocol.onOpen" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onOpen()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastClientProtocol.sendSequenceMessage">
+<span class="sig-name descname"><span class="pre">sendSequenceMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragmentSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doNotCompress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastClientProtocol.sendSequenceMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastClientProtocol.sendSequenceMessage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastFactoryCommon">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">BroadcastFactoryCommon</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastFactoryCommon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastFactoryCommon" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastFactoryCommon.consumer">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">consumer</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastFactoryCommon.consumer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastFactoryCommon.producer">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">producer</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastFactoryCommon.producer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">BroadcastServerFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">producer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consumer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.twisted.websocket.BroadcastFactoryCommon" title="ebu_tt_live.twisted.websocket.BroadcastFactoryCommon"><code class="xref py py-class docutils literal notranslate"><span class="pre">BroadcastFactoryCommon</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerFactory</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory.listen">
+<span class="sig-name descname"><span class="pre">listen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerFactory.listen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory.listen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory.real_port_number">
+<span class="sig-name descname"><span class="pre">real_port_number</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory.real_port_number" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerFactory.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory.stopFactory">
+<span class="sig-name descname"><span class="pre">stopFactory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerFactory.stopFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory.stopFactory" title="Link to this definition"></a></dt>
+<dd><p>This will be called before I stop listening on all Ports/Connectors.</p>
+<p>This can be overridden to perform ‘shutdown’ tasks such as disconnecting
+database connections, closing files, etc.</p>
+<p>It will be called, for example, before an application shuts down,
+if it was connected to a port. User code should not call this function
+directly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerFactory.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerFactory.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerFactory.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">BroadcastServerProtocol</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerProtocol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin" title="ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">EBUWebsocketProtocolMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerProtocol</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerProtocol.connectionLost">
+<span class="sig-name descname"><span class="pre">connectionLost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Failure</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;twisted.python.failure.Failure</span> <span class="pre">twisted.internet.error.ConnectionDone:</span> <span class="pre">Connection</span> <span class="pre">was</span> <span class="pre">closed</span> <span class="pre">cleanly.&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerProtocol.connectionLost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerProtocol.connectionLost" title="Link to this definition"></a></dt>
+<dd><p>Called when the connection is shut down.</p>
+<p>Clear any circular references here, and any external references
+to this Protocol.  The connection has been closed.</p>
+<p>&#64;type reason: L{twisted.python.failure.Failure}</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerProtocol.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerProtocol.onMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerProtocol.onMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onMessage()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerProtocol.onOpen">
+<span class="sig-name descname"><span class="pre">onOpen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerProtocol.onOpen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerProtocol.onOpen" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onOpen()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.BroadcastServerProtocol.sendSequenceMessage">
+<span class="sig-name descname"><span class="pre">sendSequenceMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragmentSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doNotCompress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#BroadcastServerProtocol.sendSequenceMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.BroadcastServerProtocol.sendSequenceMessage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">EBUWebsocketProtocolMixin</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#EBUWebsocketProtocolMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This mixin exists because the WS protocol suggested in EBU-3370s1 is
+agnostic of client-server relationship in the sense that data can be
+streamed from client to server or the other way around. Based on which
+action a server/client is doing different functions should be available.
+This class holds the common logic.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin.action">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin.action" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin.consumer">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">consumer</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.EBUWebsocketProtocolMixin.consumer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">LegacyBroadcastClientFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consumer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketClientFactory</span></code></p>
+<dl class="py property">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.channels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">channels</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.channels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory.connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.connect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.dataReceived">
+<span class="sig-name descname"><span class="pre">dataReceived</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory.dataReceived"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.dataReceived" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.pauseProducing">
+<span class="sig-name descname"><span class="pre">pauseProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory.pauseProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.pauseProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.resumeProducing">
+<span class="sig-name descname"><span class="pre">resumeProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory.resumeProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.resumeProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.stopProducing">
+<span class="sig-name descname"><span class="pre">stopProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientFactory.stopProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientFactory.stopProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">LegacyBroadcastClientProtocol</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketClientProtocol</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientProtocol.onMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.onMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onMessage()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.onOpen">
+<span class="sig-name descname"><span class="pre">onOpen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientProtocol.onOpen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.onOpen" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onOpen()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.subscribeChannel">
+<span class="sig-name descname"><span class="pre">subscribeChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientProtocol.subscribeChannel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.subscribeChannel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.unsubscribeChannel">
+<span class="sig-name descname"><span class="pre">unsubscribeChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastClientProtocol.unsubscribeChannel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastClientProtocol.unsubscribeChannel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">LegacyBroadcastServerFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerFactory</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.broadcast">
+<span class="sig-name descname"><span class="pre">broadcast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.broadcast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.broadcast" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.listen">
+<span class="sig-name descname"><span class="pre">listen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.listen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.listen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.pull">
+<span class="sig-name descname"><span class="pre">pull</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.pull"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.pull" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.registerProducer">
+<span class="sig-name descname"><span class="pre">registerProducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">producer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streaming</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.registerProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.registerProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.stopFactory">
+<span class="sig-name descname"><span class="pre">stopFactory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.stopFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.stopFactory" title="Link to this definition"></a></dt>
+<dd><p>This will be called before I stop listening on all Ports/Connectors.</p>
+<p>This can be overridden to perform ‘shutdown’ tasks such as disconnecting
+database connections, closing files, etc.</p>
+<p>It will be called, for example, before an application shuts down,
+if it was connected to a port. User code should not call this function
+directly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.unregisterProducer">
+<span class="sig-name descname"><span class="pre">unregisterProducer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.unregisterProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.unregisterProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerFactory.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerFactory.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">LegacyBroadcastServerProtocol</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerProtocol</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.connectionLost">
+<span class="sig-name descname"><span class="pre">connectionLost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Failure</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;twisted.python.failure.Failure</span> <span class="pre">twisted.internet.error.ConnectionDone:</span> <span class="pre">Connection</span> <span class="pre">was</span> <span class="pre">closed</span> <span class="pre">cleanly.&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerProtocol.connectionLost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.connectionLost" title="Link to this definition"></a></dt>
+<dd><p>Called when the connection is shut down.</p>
+<p>Clear any circular references here, and any external references
+to this Protocol.  The connection has been closed.</p>
+<p>&#64;type reason: L{twisted.python.failure.Failure}</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerProtocol.onMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.onMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onMessage()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.onOpen">
+<span class="sig-name descname"><span class="pre">onOpen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerProtocol.onOpen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.onOpen" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onOpen()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.sendMessageOnChannel">
+<span class="sig-name descname"><span class="pre">sendMessageOnChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragmentSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doNotCompress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#LegacyBroadcastServerProtocol.sendMessageOnChannel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.LegacyBroadcastServerProtocol.sendMessageOnChannel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedConsumer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">TwistedConsumer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">custom_consumer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedConsumer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedConsumer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedConsumer.registerProducer">
+<span class="sig-name descname"><span class="pre">registerProducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">producer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streaming</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedConsumer.registerProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedConsumer.registerProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedConsumer.unregisterProducer">
+<span class="sig-name descname"><span class="pre">unregisterProducer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedConsumer.unregisterProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedConsumer.unregisterProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedConsumer.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedConsumer.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedConsumer.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedPullProducer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">TwistedPullProducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">consumer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_producer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedPullProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedPullProducer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedPullProducer.emit_data">
+<span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedPullProducer.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedPullProducer.emit_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedPullProducer.resumeProducing">
+<span class="sig-name descname"><span class="pre">resumeProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedPullProducer.resumeProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedPullProducer.resumeProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedPullProducer.stopProducing">
+<span class="sig-name descname"><span class="pre">stopProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedPullProducer.stopProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedPullProducer.stopProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">TwistedWSConsumer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">custom_consumer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This class wraps the protocol objects.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.real_port_number">
+<span class="sig-name descname"><span class="pre">real_port_number</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.real_port_number" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connection</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.registerProducer">
+<span class="sig-name descname"><span class="pre">registerProducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">producer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streaming</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer.registerProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.registerProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connection</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.unregisterProducer">
+<span class="sig-name descname"><span class="pre">unregisterProducer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer.unregisterProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.unregisterProducer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSConsumer.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSConsumer.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSConsumer.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">TwistedWSPushProducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">custom_producer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>This is a Twisted Push producer. The concept is related to twisted and it
+is not the same as our producer and consumer nodes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.emit_data">
+<span class="sig-name descname"><span class="pre">emit_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.emit_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.emit_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.pauseProducing">
+<span class="sig-name descname"><span class="pre">pauseProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.pauseProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.pauseProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.real_port_number">
+<span class="sig-name descname"><span class="pre">real_port_number</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.real_port_number" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connection</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.resumeProducing">
+<span class="sig-name descname"><span class="pre">resumeProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.resumeProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.resumeProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.stopProducing">
+<span class="sig-name descname"><span class="pre">stopProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.stopProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.stopProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.TwistedWSPushProducer.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connection</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#TwistedWSPushProducer.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.TwistedWSPushProducer.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">UserInputServerFactory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consumer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerFactory</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory.listen">
+<span class="sig-name descname"><span class="pre">listen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory.listen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory.listen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory.register">
+<span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory.register" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory.resumeProducing">
+<span class="sig-name descname"><span class="pre">resumeProducing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory.resumeProducing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory.resumeProducing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory.unregister">
+<span class="sig-name descname"><span class="pre">unregister</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory.unregister"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory.unregister" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerFactory.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerFactory.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerFactory.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.twisted.websocket.</span></span><span class="sig-name descname"><span class="pre">UserInputServerProtocol</span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerProtocol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketServerProtocol</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerProtocol.connectionLost">
+<span class="sig-name descname"><span class="pre">connectionLost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Failure</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;twisted.python.failure.Failure</span> <span class="pre">twisted.internet.error.ConnectionDone:</span> <span class="pre">Connection</span> <span class="pre">was</span> <span class="pre">closed</span> <span class="pre">cleanly.&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerProtocol.connectionLost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerProtocol.connectionLost" title="Link to this definition"></a></dt>
+<dd><p>Called when the connection is shut down.</p>
+<p>Clear any circular references here, and any external references
+to this Protocol.  The connection has been closed.</p>
+<p>&#64;type reason: L{twisted.python.failure.Failure}</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerProtocol.onMessage">
+<span class="sig-name descname"><span class="pre">onMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerProtocol.onMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerProtocol.onMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onMessage()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerProtocol.onOpen">
+<span class="sig-name descname"><span class="pre">onOpen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerProtocol.onOpen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerProtocol.onOpen" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-meth docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.onOpen()</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.twisted.websocket.UserInputServerProtocol.sendMessage">
+<span class="sig-name descname"><span class="pre">sendMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBinary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragmentSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doNotCompress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/twisted/websocket.html#UserInputServerProtocol.sendMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.twisted.websocket.UserInputServerProtocol.sendMessage" title="Link to this definition"></a></dt>
+<dd><p>Implements <code class="xref py py-func docutils literal notranslate"><span class="pre">autobahn.websocket.interfaces.IWebSocketChannel.sendMessage()</span></code></p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ebu_tt_live.scripts.html" class="btn btn-neutral float-left" title="scripts Package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017, European Broadcasting Union.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
