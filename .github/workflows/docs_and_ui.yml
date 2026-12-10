@@ -61,10 +61,11 @@ jobs:
         env:
           GITHUB_REF: ${{ github.ref }}
         if: ${{ env.GITHUB_REF == 'refs/heads/master' }}
-        uses: JamesIves/github-pages-deploy-action@4.1.7
+        uses: JamesIves/github-pages-deploy-action@4.9.0
         with:
           branch: gh-pages
           folder: docs/build
+          target-folder: html
           clean: true
           clean-exclude: |
             .nojekyll
