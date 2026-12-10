@@ -1,0 +1,322 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html4" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>User input producer &mdash; EBU-TT-Live Toolkit 2.1.3 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script type="text/javascript" src="_static/jquery.js"></script>
+        <script type="text/javascript" src="_static/underscore.js"></script>
+        <script type="text/javascript" src="_static/doctools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Timing resolution and consumer logic" href="timing_resolution.html" />
+    <link rel="prev" title="Validation framework" href="validation_framework.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home" alt="Documentation Home"> EBU-TT-Live Toolkit
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                2.1.3
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="overview.html">Overview of the EBU-TT live toolkit.</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scripts_and_their_functions.html">Scripts and their functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Document and sequence validation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timing_resolution.html">Timing resolution and consumer logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conversion.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ebu_tt_live.html">Source code reference</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">EBU-TT-Live Toolkit</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="overview.html">Overview of the EBU-TT live toolkit.</a> &raquo;</li>
+        
+      <li>User input producer</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="_sources/user_input_producer.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="user-input-producer">
+<h1>User input producer<a class="headerlink" href="#user-input-producer" title="Permalink to this headline">¶</a></h1>
+<p>The user input producer is composed of a user interface written in javascript,
+the user interface is defined in the file
+<cite>ebu_tt_live/ui/user_input_producer/user_input_producer.html</cite>. It works with
+Javascript, <a class="reference external" href="https://jquery.com/">JQuery</a> and <a class="reference external" href="https://mozilla.github.io/nunjucks/">nunjucks</a>.</p>
+<div class="section" id="demo">
+<h2>Demo<a class="headerlink" href="#demo" title="Permalink to this headline">¶</a></h2>
+<p>To test the user input producer, setup the environment as indicated in the
+<code class="docutils literal notranslate"><span class="pre">README.md</span></code> file at the root of the project. Then launch a node that can
+listen for /publish requests - for example <code class="docutils literal notranslate"><span class="pre">ebu-run</span> <span class="pre">--admin.conf</span>
+<span class="pre">ebu_tt_live/examples/config/user_input_producer_consumer.json</span></code> will run the
+simplest user-input-consumer script listening for a connection on the local host
+port 9001. Then open the
+<a class="reference external" href="../ui/user_input_producer/index.html">docs/build/ui/user_input_producer/index.html</a> file in your
+browser, or open the <a class="reference external" href="http://ebu.github.io/ebu-tt-live-toolkit/ui/user_input_producer/">current release pre-built page</a>.</p>
+<p>If you have no configured sequences or you need to create a new one, click
+“Create a new sequence”, enter the sequence number, what time base and clock
+mode you want the documents in the sequence to have and click Validate. Assuming
+all is well you can now use this sequence.</p>
+<p>Ensure that the correct URL is present and select the sequence you wish to
+connect to. The default of <code class="docutils literal notranslate"><span class="pre">ws://127.0.0.1:9001</span></code> works with the above simple
+consumer script configuration. Click Connect to establish the connection - you
+should see “Connected to websocket server” appear if you have successfully
+connected.</p>
+<p>If for any reason the connection should be closed the text “Connection to
+websocket server closed.” appears next to the Connect button.</p>
+<dl class="docutils">
+<dt>There are three ways to trigger when each document will be sent:</dt>
+<dd><ul class="first last simple">
+<li><cite>on enter, space and escape</cite> will issue a new document each time you click the “Now!” button or every time you type a space or enter or escape in the subtitle text area.</li>
+<li><cite>on scheduled time</cite> displays an input box and a “Schedule” button. You have two options, using a “local” clock, which is the time of your computer or using a “media” clock, which is a clock starting at <cite>00:00:00.0</cite> when you click on “Synchronize” button. Times have to be entered using <cite>hh:mm:ss</cite> format in the “Scheduled time” input. When you click on “Schedule” the current document state is set to be sent at the given time. You can now change any field to schedule a new document without waiting.</li>
+<li><cite>asynchronously</cite> will send a new document every <cite>x</cite> seconds, taking your modifications on-the-go.</li>
+</ul>
+</dd>
+</dl>
+<p>You can configure the maximum number of lines to allow in the subtitle text area
+by varying the value in the Maximum lines input area. While typing in the
+subtitle text box pressing Enter will remove lines so that the next document
+sent does not exceed the Maximum lines setting. Pressing Escape will clear the
+text area.</p>
+<p>Now you are ready to type subtitle text in the <cite>Subtitle text</cite> box. Each time a
+new document is sent and received it should be logged by the running consumer
+script.</p>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">Note that the simple configuration above creates a simple consumer
+that handles the first provided sequence identifier. If the connection is
+disconnected and a new one made with a different sequence identifier it will
+reject all documents and close the connection. The workaround to this is to
+restart the consumer and reconnect.</p>
+</div>
+</div>
+<div class="section" id="handover-manager">
+<h2>Handover Manager<a class="headerlink" href="#handover-manager" title="Permalink to this headline">¶</a></h2>
+<p>To see the UIP in action with the Handover Manager node, using the Websocket
+transport mechanism, follow these steps:</p>
+<ul class="simple">
+<li>Start the Handover Manager: <code class="docutils literal notranslate"><span class="pre">ebu-run</span> <span class="pre">--admin.conf=ebu_tt_live/examples/config/user_input_producer_handover.json</span></code></li>
+<li>Create two (or more) instances of the User Input Producer by opening <a class="reference external" href="../ui/user_input_producer/index.html">docs/build/ui/user_input_producer/index.html</a> or the <a class="reference external" href="http://ebu.github.io/ebu-tt-live-toolkit/ui/user_input_producer/">current release pre-built page</a> in multiple browser tabs/windows.</li>
+<li>In each instance of the UIP, create a sequence with a different sequence identifier but with identical authors group identifier. If you use the default configuration, this is “TestGroup1”.</li>
+<li>Select the sequence you created and connect. The default configuration publishes to <code class="docutils literal notranslate"><span class="pre">ws://127.0.0.1:9001</span></code>.</li>
+<li>In the Result host panel, connect to the result host - the default configuration subscribes to <code class="docutils literal notranslate"><span class="pre">ws://127.0.0.1:9001</span></code>. Enter the Handover Manager’s output sequence identifier - the default is “HandoverSequence1”.</li>
+<li>Enter a positive number in the ‘Authors group control token’ field.</li>
+<li>Enter subtitle text and send the document.</li>
+<li>The UIP publishing the sequence currently selected by the Handover Manager will display an “On air” flag. This is derived from the <code class="docutils literal notranslate"><span class="pre">ebuttm:authorsGroupSelectedSequenceIdentifier</span></code> metadata.</li>
+<li>The output from the handover node will appear in the “Received documents” panel. Click a row to reveal the document or message.</li>
+<li>Non-selected sequences can “take control” by sending a document with a higher control token value than the most recently output document from the Handover Manager, according to the EBU-TT Part 3 specification. To show this, enter a higher number in the Control Token field before sending a document.</li>
+</ul>
+<p>You can also send messages (not documents) to all subscribers by entering text
+in the Control Request field.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>More demo scenario examples :</p>
+<ul class="last simple">
+<li>Run <code class="docutils literal notranslate"><span class="pre">ebu-run</span> <span class="pre">--admin.conf</span> <span class="pre">ebu_tt_live/examples/config/user_input_producer_dist_consumers.json</span></code>. This configuration runs a distributor node and two consumers, one for TestSequence1 and the other for TestSequence2. Open the <a class="reference external" href="../ui/user_input_producer/index.html">docs/build/ui/user_input_producer/index.html</a> page or the <a class="reference external" href="http://ebu.github.io/ebu-tt-live-toolkit/ui/user_input_producer/">current release pre-built page</a> and create or select TestSequence1, and connect it to the distributor node via websocket (click “connect” button). When you send a document the consumer will log the new document. Open another user input web page and connect it with TestSequence2. The second consumer receives this document. Now documents can be sent by both web pages simultaneously and will be routed to the correct consumer by the Distributor node.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>Demo scenario examples that need some better documentation :</p>
+<ul class="last simple">
+<li>Open in a separate window the <cite>test.html</cite> page at the root of the project, connect on this page too.</li>
+<li>From the user input producer page create a new sequence, on the <cite>test.html</cite> window subscribe to the same sequence. Send documents from the user input producer page. View those pages being validated in the user input forwarder process output. Finally, view the documents arriving on the test.html page. You can even do this with 1x distributor node and <cite>n</cite> sequences, generated by <cite>n</cite> user input producer pages and viewed by <cite>m</cite> <cite>test.html</cite> pages.</li>
+<li>Run a distributor whose output carriage mechanism is the file system; this will write all the files you send from the input, e.g. the user input producer interface (<cite>ui/user_input_producer/user_input_producer.html</cite>) to the output folder. Create a sequence <cite>testSeq</cite> for example and send one document, in a new terminal run a simple consumer configured to read <cite>manifest_testSeq.txt</cite> with tail mode on. You should see the documents you send from the user input producer interface being validated by the distributor node’s process output and then displayed by the simple consumer script.</li>
+</ul>
+</div>
+<p>You can also try documents being generated on demand, at scheduled times or asynchronously by using the sending modes presented above.</p>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="timing_resolution.html" class="btn btn-neutral float-right" title="Timing resolution and consumer logic" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="validation_framework.html" class="btn btn-neutral float-left" title="Validation framework" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2017, European Broadcasting Union
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
