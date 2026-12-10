@@ -61,7 +61,7 @@ jobs:
         env:
           GITHUB_REF: ${{ github.ref }}
         if: ${{ env.GITHUB_REF == 'refs/heads/master' }}
-        uses: JamesIves/github-pages-deploy-action@4.9.0
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
           folder: docs/build
