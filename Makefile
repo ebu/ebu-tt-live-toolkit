@@ -16,7 +16,7 @@ test:
 	uv run pytest
 
 docs:
-	uv run sphinx-build -b html docs/source docs/build
+	uv run sphinx-build -b html docs/source docs/build/html
 
 bindings:
 	uv run pyxbgen --binding-root=. -m __init__ --schema-root=./ebu_tt_live/xsd/ -r -u ebutt_all.xsd --module-prefix=ebu_tt_live.bindings
@@ -40,4 +40,4 @@ uicopy:
 	cp -R ebu_tt_live/ui/test docs/build/ui/
 	cp -R ebu_tt_live/ui/assets docs/build/ui/user_input_producer/
 	cp -R ebu_tt_live/ui/assets docs/build/ui/test/
-		
+
