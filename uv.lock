@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.14.*"
 resolution-markers = [
     "platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
@@ -416,7 +416,7 @@ requires-dist = [
     { name = "configmanners", git = "https://github.com/twobraids/configmanners.git?rev=bff28a98cb45dde1b75f52ba3a3ac572a96885eb" },
     { name = "configobj", specifier = "~=5.0.9" },
     { name = "nltk", specifier = "~=3.10.3" },
-    { name = "pyxb-x", specifier = "~=1.2.6.3" },
+    { name = "pyxb-x", specifier = "~=1.2.6.4" },
     { name = "pyyaml", specifier = "~=6.0.3" },
     { name = "sortedcontainers", specifier = "~=2.4.0" },
     { name = "sphinx-rtd-theme", specifier = "~=3.1.0" },
@@ -820,7 +820,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess" },
+    { name = "ptyprocess", marker = "platform_python_implementation != 'PyPy' or sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
