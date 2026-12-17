@@ -44,7 +44,7 @@ jobs:
       - name: Setup graphviz
         uses: ts-graphviz/setup-graphviz@v2
       - name: Setup uv with appropriate python version
-        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: 3.14
       - name: Generate bindings
