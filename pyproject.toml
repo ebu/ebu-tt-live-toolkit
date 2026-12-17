@@ -16,7 +16,7 @@ dependencies = [
     "sphinx-rtd-theme ~= 3.1.0",
     "pyxb-x ~= 1.2.6.4",
     "configmanners @ git+https://github.com/twobraids/configmanners.git@bff28a98cb45dde1b75f52ba3a3ac572a96885eb",
-    "twisted ~= 26.4.0",
+    "twisted ~= 26.10.0",
 ]
 
 [tool.setuptools]
