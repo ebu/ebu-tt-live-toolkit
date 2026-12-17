@@ -9,7 +9,7 @@ requires-python = "~=3.14.0"
 dependencies = [
     "configobj ~= 5.0.9",
     "pyyaml ~= 6.0.3",
-    "autobahn ~= 26.7.1",
+    "autobahn>=26.7.1,<26.11.0",
     "nltk ~= 3.10.3",
     "sortedcontainers ~= 2.4.0",
     "sphinxcontrib-plantuml ~= 0.31",
