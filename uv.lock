@@ -416,7 +416,7 @@ requires-dist = [
     { name = "configmanners", git = "https://github.com/twobraids/configmanners.git?rev=bff28a98cb45dde1b75f52ba3a3ac572a96885eb" },
     { name = "configobj", specifier = "~=5.0.9" },
     { name = "nltk", specifier = "~=3.10.3" },
-    { name = "pyxb-x", specifier = "~=1.2.6.3" },
+    { name = "pyxb-x", specifier = "~=1.2.6.4" },
     { name = "pyyaml", specifier = "~=6.0.3" },
     { name = "sortedcontainers", specifier = "~=2.4.0" },
     { name = "sphinx-rtd-theme", specifier = "~=3.1.0" },
@@ -1004,11 +1004,11 @@ wheels = [
 
 [[package]]
 name = "pyxb-x"
-version = "1.2.6.3"
+version = "1.2.6.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/de/de/2556352e8e4092d835852af63c34500681ba5ab6a5a3047e5daabb6d9ca9/pyxb_x-1.2.6.3.tar.gz", hash = "sha256:bf401fa8d3e6bd6ea6648f49f02c7dc7ef460b4c61dc34bc2f1c4c3a952037b5", size = 1275136, upload-time = "2025-01-07T15:50:05.735Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/80/fb9cf8206eb26f2530e39960d7e554547d6bc7f2f95c3156104a8782acb4/pyxb_x-1.2.6.4.tar.gz", hash = "sha256:5559745afd7854ab0caeb49215876a8fcd2cd48d3afaf18e813a7205345fd5ca", size = 1275436, upload-time = "2026-07-28T12:47:15.811Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8c/03/8154462b23ce8ed229d9be4eee17b8132b746e6a1f1dbfe57b72139ce5a0/PyXB_X-1.2.6.3-py3-none-any.whl", hash = "sha256:4c4a55d6b8c61c2d84ab4c2cb49ee74185599242bbfd1cf0bdd6be4a8a874006", size = 310097, upload-time = "2025-01-07T15:50:02.87Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/0a/6d0bd33949aed29fc2ce76c3d4845be1d8dcc86ad23bfd9cae7aa0d8428b/pyxb_x-1.2.6.4-py3-none-any.whl", hash = "sha256:5fc62c98a4706ecfde43faee39c924b229ad8f96725dc82622b6b07cf52d92b0", size = 310469, upload-time = "2026-07-28T12:47:14.218Z" },
 ]
 
 [[package]]
