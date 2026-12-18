@@ -1,0 +1,86 @@
+{
+    "nodes" :
+    {
+        "node1": 
+        {
+            "id": "distributor1",
+            "type": "distributor",
+            "input": 
+            {
+                "carriage": 
+                {
+                    "type": "websocket",
+                    "listen": "ws://localhost:9001"
+                }
+            },
+            "output": 
+            {
+                "carriage": 
+                {
+                    "type": "websocket",
+                    "listen": "ws://localhost:9001"
+                }
+            }
+        },
+        "node2" :
+        {
+            "id" : "consumer1",
+            "type" : "simple-consumer",
+            "verbose" : true,
+            "input" : 
+            {
+                "carriage" : 
+                {
+                    "type" : "websocket",
+                    "connect" : 
+                    [
+                        "ws://127.0.0.1:9001/TestSequence1/subscribe"
+                    ]
+                }
+            }
+        },
+        "node3" : {
+            "id": "resequencer1",
+            "type": "resequencer",
+            "sequence_identifier": "ReSequenced1",
+            "segment_length": "3.84",
+            "input": {
+                "carriage":
+                {
+                    "type" : "websocket",
+                    "connect" : 
+                    [
+                        "ws://127.0.0.1:9001/TestSequence1/subscribe"
+                    ]
+                }
+            },
+            "output": {
+                "carriage": {
+                "type": "direct",
+                "id": "pipe1"
+                }
+            }
+        },
+        "node4":
+        {
+            "id": "encoder1",
+            "type": "ebuttd-encoder",
+            "input": {
+                "carriage": {
+                "type": "direct",
+                "id": "pipe1"
+                }
+            },
+            "output": {
+                "carriage": {
+                "type": "filesystem",
+                "suppress_manifest": true
+                }
+            }
+        }
+    },
+    "backend" : 
+    {
+        "type": "twisted"
+    }
+}
