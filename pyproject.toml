@@ -8,7 +8,7 @@ readme = "README.md"
 requires-python = "~=3.14.0"
 dependencies = [
     "configobj ~= 5.0.9",
-    "pyyaml ~= 6.0.3",
+    "pyyaml == 6.0.4",
     "autobahn == 26.11.2",
     "nltk ~= 3.10.3",
     "sortedcontainers ~= 2.4.0",
