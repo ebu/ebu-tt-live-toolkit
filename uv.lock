@@ -421,7 +421,7 @@ requires-dist = [
     { name = "sortedcontainers", specifier = "~=2.4.0" },
     { name = "sphinx-rtd-theme", specifier = "~=3.1.0" },
     { name = "sphinxcontrib-plantuml", specifier = "~=0.31" },
-    { name = "twisted", specifier = ">=26.4,<26.11" },
+    { name = "twisted", specifier = "==26.10.0" },
 ]
 
 [package.metadata.requires-dev]
