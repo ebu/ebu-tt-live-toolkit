@@ -55,7 +55,7 @@ dev = [
     "ipython==9.19.1",
     "Jinja2 ~= 3.1.6",
     "mock ~= 5.2.0",
-    "myst-parser == 5.1.0",
+    "myst-parser==5.2.0",
     "pytest == 9.2.0",
     "pytest-bdd == 9.0.1",
     "pytest-cov == 7.1.0",
